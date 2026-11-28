@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Feria Ruta 4-20-40 | IA empresarial para Cámaras de Comercio</title>
+<title>Edificio Ruta 4-20-40 | IA empresarial para Cámaras de Comercio</title>
 <meta name="description" content="Recorra la feria virtual de programas de IA empresarial propuesta por Oscar Moreno Contreras para las Cámaras de Comercio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 .brand{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.6rem 1rem}
 .brand strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;display:block}
 .brand span{font-size:.85rem;color:var(--muted)}
-.right{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.right{display:flex;gap:.5rem;align-items:center;flex-wrap:nowrap;justify-content:flex-end;flex:none}
 .passport{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.55rem .9rem;display:flex;align-items:center;gap:.7rem}
 .passport b{font-size:.95rem;white-space:nowrap}
 .dots{display:grid;grid-template-columns:repeat(9,12px);gap:4px}
@@ -129,18 +129,122 @@ dialog::backdrop{background:rgba(8,12,45,.55);backdrop-filter:blur(3px)}
   padding:.4rem 1rem .4rem .4rem;box-shadow:0 12px 30px rgba(8,12,45,.2);max-width:calc(100% - 2rem);animation:pop .35s ease-out;font-size:.95rem}
 .bot-mini .avatar{width:36px;height:36px}
 @media (prefers-reduced-motion:reduce){.bot,.msg,.bot-mini,.bot-replies button,.typing i,.avatar .eye{animation:none}}
+
+.bot-msgs{max-height:min(46vh,420px);overflow-y:auto}
+.msg.me{align-self:flex-end;background:var(--cobalt);color:var(--paper);border-color:transparent;border-radius:18px 4px 18px 18px}
+.bot-close{margin-left:auto;background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.bot-input{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line)}
+.bot-input input{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;
+  padding:.65rem 1rem;font:400 .98rem "Atkinson Hyperlegible",sans-serif}
+.bot-input button{border:none;background:var(--red);color:#fff;border-radius:999px;padding:0 1.1rem;font:700 .95rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.bot-replies a{display:inline-block;border:2px solid var(--cobalt);color:var(--cobalt);border-radius:999px;padding:.45rem .85rem;font-weight:700;font-size:.92rem;text-decoration:none}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:.5rem;
+  background:var(--cobalt);color:#fff;border:none;border-radius:999px;padding:.35rem 1.1rem .35rem .35rem;cursor:pointer;
+  font:700 .98rem "Atkinson Hyperlegible",sans-serif;box-shadow:0 12px 30px rgba(8,12,45,.3);z-index:25;animation:pop .4s ease-out}
+.fab .avatar{width:40px;height:40px}
+@media (pointer:coarse){.fab{bottom:calc(1rem + env(safe-area-inset-bottom,0px));right:1rem}.prompt{bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}}
+
+/* ===== Multidispositivo ===== */
+html,body{height:100dvh}
+button,a,input{touch-action:manipulation}
+.hud{flex-wrap:nowrap}
+.brand{min-width:0}
+.brand strong,.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.short{display:none}
+.prompt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog[open]{display:flex;flex-direction:column}
+#info-content{display:contents}
+.d-head{flex:none}
+.d-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.bot{max-height:calc(100dvh - 2rem - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.bot-msgs{flex:1 1 auto;min-height:60px;overscroll-behavior:contain}
+.bot-head,.bot-replies,.bot-input{flex:none}
+@media (pointer:coarse){
+  .prompt{left:50%;right:auto;transform:translateX(-50%);bottom:auto;top:calc(3.7rem + env(safe-area-inset-top,0px));max-width:calc(100% - 1rem)}
+  .bot-mini{top:calc(7rem + env(safe-area-inset-top,0px)) !important}
+  .pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);opacity:.92}
+}
+@media (max-width:900px), (max-height:520px){
+  .hud{padding:calc(.5rem + env(safe-area-inset-top,0px)) .5rem 0;gap:.4rem}
+  .brand{padding:.45rem .7rem;border-radius:12px;flex:0 1 auto}
+  .brand strong{font-size:.95rem}
+  .brand > span{display:none}
+  .right{flex-wrap:nowrap;gap:.35rem}
+  .passport{padding:.45rem .6rem;gap:.45rem;border-radius:12px}
+  .passport b{font-size:.85rem}
+  .dots{grid-template-columns:repeat(9,7px);gap:3px}
+  .dots i{width:7px;height:7px;border-width:1.5px}
+  .icon-btn{padding:.5rem .65rem;border-radius:12px;font-size:.85rem}
+  .long{display:none}.short{display:inline}
+  .toast{top:calc(3.6rem + env(safe-area-inset-top,0px));padding:.8rem;gap:.6rem}
+  .toast p{font-size:.9rem}
+  .bot-mini{top:calc(3.6rem + env(safe-area-inset-top,0px));font-size:.88rem;border-radius:18px}
+  .fab{padding:.3rem .9rem .3rem .3rem;font-size:.9rem}
+  .fab .avatar{width:34px;height:34px}
+}
+@media (max-width:600px){
+  .bot{left:.5rem;right:.5rem;width:auto;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));border-radius:20px}
+  .bot-head{padding:.7rem .8rem}
+  .msg{font-size:.95rem}
+  .bot-input input{font-size:16px}
+  dialog{width:100%;max-width:100%;max-height:calc(100dvh - 2.5rem);margin:auto 0 0;border-radius:24px 24px 0 0;
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  #welcome .d-head{border-radius:24px 24px 0 0}
+  .d-head{padding:1.3rem 1.2rem 1rem}
+  .d-head h2{font-size:1.55rem;padding-right:2.6rem}
+  .d-body{padding:0 1.2rem 1.4rem}
+  .d-actions .btn{flex:1;justify-content:center}
+}
+@media (max-height:520px){
+  .bot{width:min(360px,calc(100% - 1rem));left:.5rem;bottom:.5rem;max-height:calc(100dvh - 3.6rem)}
+  .bot-head{padding:.5rem .8rem}
+  .bot-head .avatar{width:34px;height:34px}
+  .bot-msgs{padding:.6rem}
+  .msg{font-size:.9rem;padding:.45rem .75rem}
+  .bot-replies{padding:0 .6rem .6rem}
+  .bot-replies button,.bot-replies a{padding:.35rem .7rem;font-size:.85rem}
+  .bot-input{padding:.45rem}
+  dialog{max-height:calc(100dvh - 1rem)}
+  .d-head{padding:1rem 1.2rem .6rem}
+  .d-head h2{font-size:1.4rem;padding-right:2.6rem}
+  .howto{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Ascensor */
+.lift{position:fixed;inset:0;z-index:60;display:none;pointer-events:none}
+.lift.show{display:block;pointer-events:auto}
+.lift .door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#3A4170,#565E95);transition:transform .5s cubic-bezier(.6,0,.3,1)}
+.lift .door.l{left:0;transform:translateX(-100%);border-right:3px solid #9AA1C9}
+.lift .door.r{right:0;transform:translateX(100%);border-left:3px solid #9AA1C9}
+.lift.closed .door{transform:none}
+.lift .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);text-align:center;color:#fff;opacity:0;transition:opacity .25s .25s,transform .35s .25s;z-index:2}
+.lift.closed .panel{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lift .panel small{display:block;font-size:1rem;color:#DDE1FF}
+.lift .panel b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(3rem,10vw,5.5rem);line-height:1;margin:.3rem 0;color:var(--fc)}
+.lift .panel span{font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.lift .door,.lift .panel{transition:opacity .15s}}
+.lift-list{display:grid;gap:.6rem}
+.lift-list button{display:flex;align-items:center;gap:1rem;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;
+  padding:1rem;color:var(--ink);font:400 1rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.lift-list button:not([disabled]):hover{border-color:var(--fc)}
+.lift-list button[disabled]{opacity:.65;cursor:default}
+.lift-list i{width:16px;height:48px;border-radius:8px;background:var(--fc);flex:none}
+.lift-list b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;margin-right:.3rem}
+.lift-list small{display:block;color:var(--muted);font-size:.88rem;margin-top:.15rem}
+.list-floor{font-size:1rem;margin:1rem 0 .2rem;padding-left:.7rem;border-left:5px solid var(--fc)}
+.list-floor:first-child{margin-top:0}
 </style>
 </head>
 <body>
 
-<canvas id="game" aria-label="Feria virtual con los stands de los programas. Use la lista de stands para una navegación sin juego."></canvas>
+<canvas id="game" aria-label="Edificio virtual de tres pisos con los stands de los programas. Use la lista de stands para navegar sin juego."></canvas>
 
 <div class="hud">
-  <div class="brand"><strong>Feria Ruta 4-20-40</strong><span>IA empresarial para Cámaras de Comercio</span></div>
+  <div class="brand"><strong><span class="long">Edificio Ruta 4-20-40</span><span class="short" id="floor-short">Lobby</span></strong><span id="floor-long">Lobby</span></div>
   <div class="right">
-    <div class="passport" title="Stands de programas visitados"><b id="count">Pasaporte 0/9</b><div class="dots" id="dots"></div></div>
-    <button class="icon-btn" id="btn-list">Lista de stands</button>
-    <button class="icon-btn" id="btn-help" aria-label="Cómo jugar">?</button>
+    <div class="passport" title="Stands de programas visitados"><b><span class="long">Pasaporte </span><span id="count">0/9</span></b><div class="dots" id="dots"></div></div>
+    <button class="icon-btn" id="btn-list" aria-label="Lista de stands"><span class="long">Lista de stands</span><span class="short">Stands</span></button>
+    <button class="icon-btn" id="btn-help" aria-label="Hablar con Nova">?</button>
   </div>
 </div>
 
@@ -154,37 +258,35 @@ dialog::backdrop{background:rgba(8,12,45,.55);backdrop-filter:blur(3px)}
 <div class="toast" id="toast" role="status"><p>Recorrido completo: conoció los 9 programas. ¿Agendamos una conversación?</p>
   <a href="mailto:ofmcontreras@gmail.com?subject=Ruta%204-20-40%20%7C%20C%C3%A1mara%20de%20Comercio">Agendar reunión</a></div>
 
-
-<div class="bot" id="bot" role="dialog" aria-label="Nova, guía de la feria" aria-live="polite">
-  <div class="bot-head"><svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="5" r="3.5" fill="#E5383B"/><rect x="6" y="11" width="36" height="30" rx="12" fill="#fff"/><rect x="11" y="17" width="26" height="15" rx="7.5" fill="#FFC83D"/><circle class="eye" cx="18.5" cy="24.5" r="2.8" fill="#141A3D"/><circle class="eye" cx="29.5" cy="24.5" r="2.8" fill="#141A3D"/><path d="M20 36 Q24 38.5 28 36" stroke="#1F2FBF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Nova</b><span><i class="live"></i>Guía virtual de la feria</span></div></div>
-  <div class="bot-msgs" id="bot-msgs"></div>
+<div class="bot" id="bot" role="dialog" aria-label="Nova, guía del edificio">
+  <div class="bot-head"><svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="5" r="3.5" fill="#E5383B"/><rect x="6" y="11" width="36" height="30" rx="12" fill="#fff"/><rect x="11" y="17" width="26" height="15" rx="7.5" fill="#FFC83D"/><circle class="eye" cx="18.5" cy="24.5" r="2.8" fill="#141A3D"/><circle class="eye" cx="29.5" cy="24.5" r="2.8" fill="#141A3D"/><path d="M20 36 Q24 38.5 28 36" stroke="#1F2FBF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Nova</b><span><i class="live"></i>Guía virtual del edificio</span></div>
+    <button class="bot-close" id="bot-close" aria-label="Minimizar chat">×</button></div>
+  <div class="bot-msgs" id="bot-msgs" aria-live="polite"></div>
   <div class="bot-replies" id="bot-replies"></div>
+  <form class="bot-input" id="bot-form" autocomplete="off">
+    <input id="bot-q" type="text" placeholder="Escriba su pregunta" aria-label="Pregunta para Nova" maxlength="200">
+    <button type="submit">Enviar</button>
+  </form>
 </div>
+<button class="fab" id="fab" aria-label="Pregúntele a Nova"><svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="5" r="3.5" fill="#E5383B"/><rect x="6" y="11" width="36" height="30" rx="12" fill="#fff"/><rect x="11" y="17" width="26" height="15" rx="7.5" fill="#FFC83D"/><circle class="eye" cx="18.5" cy="24.5" r="2.8" fill="#141A3D"/><circle class="eye" cx="29.5" cy="24.5" r="2.8" fill="#141A3D"/><path d="M20 36 Q24 38.5 28 36" stroke="#1F2FBF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="long">Pregúntele a Nova</span><span class="short">Nova</span></button>
 <div class="bot-mini" id="bot-mini" role="status"><svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#1F2FBF" stroke-width="2.5"/><circle cx="24" cy="5" r="3.5" fill="#E5383B"/><rect x="6" y="11" width="36" height="30" rx="12" fill="#1F2FBF"/><rect x="11" y="17" width="26" height="15" rx="7.5" fill="#FFC83D"/><circle class="eye" cx="18.5" cy="24.5" r="2.8" fill="#141A3D"/><circle class="eye" cx="29.5" cy="24.5" r="2.8" fill="#141A3D"/><path d="M20 36 Q24 38.5 28 36" stroke="#1F2FBF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span id="bot-mini-text"></span></div>
-
-<dialog id="welcome">
-  <div class="d-head">
-    <h2>Bienvenida a la feria de experiencias de aprendizaje en IA</h2>
-    <p>Nueve programas virtuales para empresas, organizados en tres pabellones: talleres de 4 horas, cursos de 20 horas y programas de 40 horas. Recorra los stands y descubra qué se lleva cada empresa.</p>
-  </div>
-  <div class="d-body">
-    <div class="howto">
-      <div><b>Caminar</b><p>Flechas o teclas W, A, S, D. También puede hacer clic o tocar el piso.</p></div>
-      <div><b>Abrir un stand</b><p>Acérquese y presione E o Enter, o haga clic directamente sobre el stand.</p></div>
-      <div><b>Completar el pasaporte</b><p>Cada stand visitado suma un sello. Al reunir los 9 se habilita la reunión.</p></div>
-    </div>
-    <div class="d-actions"><button class="btn primary" id="start">Entrar a la feria</button></div>
-    <p style="color:var(--muted);font-size:.9rem;margin-top:1rem">Propuesta de Oscar Moreno Contreras, Consultor en Transformación Digital.</p>
-  </div>
-</dialog>
 
 <dialog id="info"><div id="info-content"></div></dialog>
 
 <dialog id="listdlg">
-  <div class="d-head"><h2>Stands de la feria</h2><p class="who">Abra cualquier stand sin recorrer el mapa.</p>
+  <div class="d-head"><h2>Stands del edificio</h2><p class="who">Abra cualquier stand sin recorrer los pisos.</p>
     <button class="close" data-close aria-label="Cerrar">×</button></div>
   <div class="d-body"><div class="list" id="list"></div></div>
 </dialog>
+
+<dialog id="liftdlg">
+  <div class="d-head"><h2>Ascensor</h2><p class="who">Elija el piso. Cada piso reúne los programas de un nivel.</p>
+    <button class="close" data-close aria-label="Cerrar">×</button></div>
+  <div class="d-body"><div class="lift-list" id="lift-list"></div></div>
+</dialog>
+
+<div class="lift" id="lift" aria-live="assertive"><div class="door l"></div><div class="door r"></div>
+  <div class="panel"><small id="lift-dir">Subiendo a</small><b id="lift-floor">Piso 1</b><span id="lift-label"></span></div></div>
 
 <script>
 /* ---------- Contenido ---------- */
@@ -233,43 +335,68 @@ const PROGRAMS = [
    deliver:"Tablero de decisión con recomendaciones, presentado como informe ejecutivo a la gerencia."}
 ];
 
-/* ---------- Mundo ---------- */
-const W = 1800, H = 1240;
-const COLS = {"4":150,"20":675,"40":1200};      // x inicial de cada pabellón (ancho 450)
-const ROWS = [200, 440, 680];
-const SW = 330, SH = 140;
-const stands = [];
-PROGRAMS.forEach(p => {
-  const i = PROGRAMS.filter(q => q.lv === p.lv).indexOf(p);
-  stands.push({id:p.id, kind:"program", lv:p.lv, prog:p, x:COLS[p.lv] + (450-SW)/2, y:ROWS[i], w:SW, h:SH});
+/* ---------- Edificio de 3 pisos ---------- */
+const FW = 1500, SH = {lobby:820, "4":860, "20":860, "40":860};
+const FHc = () => SH[current];
+const ORDER = ["lobby","4","20","40"];
+const FLOORS = {
+  lobby:{name:"Lobby", label:"Recepción y metodología", n:0},
+  "4":{name:"Piso 1", label:"Talleres de 4 horas", verb:"Activar la IA en una sola sesión", n:1},
+  "20":{name:"Piso 2", label:"Cursos de 20 horas", verb:"Construir capacidad en equipo", n:2},
+  "40":{name:"Piso 3", label:"Programas de 40 horas", verb:"Transformar con un piloto", n:3}
+};
+const FLOOR_MSG = {
+  "4":"Piso 1: talleres de 4 horas para activar la IA con un entregable en una sola sesión.",
+  "20":"Piso 2: cursos de 20 horas donde los equipos construyen capacidad con un reto real.",
+  "40":"Piso 3: programas de 40 horas con estrategia, agentes y datos, y un piloto en marcha."
+};
+function mk(o){ o.fx = o.x + o.w/2; o.fy = o.y + o.h + 34; return o; }
+const scenes = {};
+ORDER.forEach(id => scenes[id] = {id, stands:[], npcs:[], corr: id === "lobby" ? 620 : 560});
+scenes.lobby.stands.push(mk({id:"metodo", kind:"metodo", lv:"m", scene:"lobby", x:130, y:340, w:310, h:140, title:"Cómo se aprende en la ruta"}));
+scenes.lobby.stands.push(mk({id:"contacto", kind:"contacto", lv:"c", scene:"lobby", x:1060, y:340, w:310, h:140, title:"Conversemos: agende su reunión"}));
+scenes.lobby.elev = mk({id:"elev-lobby", kind:"elevator", scene:"lobby", x:680, y:40, w:140, h:160});
+["4","20","40"].forEach(lv => {
+  PROGRAMS.filter(p => p.lv === lv).forEach((p, i) =>
+    scenes[lv].stands.push(mk({id:p.id, kind:"program", lv, prog:p, scene:lv, x:120 + i*480, y:200, w:300, h:170})));
+  const e = mk({id:"elev-"+lv, kind:"elevator", scene:lv, x:680, y:680, w:140, h:140}); e.fy = e.y - 34;
+  scenes[lv].elev = e;
 });
-stands.push({id:"metodo", kind:"metodo", lv:"m", x:260, y:930, w:300, h:130, title:"Cómo se aprende en la ruta"});
-stands.push({id:"contacto", kind:"contacto", lv:"c", x:1240, y:930, w:300, h:130, title:"Conversemos: agende su reunión"});
-stands.forEach(s => { s.fx = s.x + s.w/2; s.fy = s.y + s.h + 34; });
+const ALL_STANDS = ORDER.flatMap(id => scenes[id].stands);
 
-const player = {x:900, y:1150, r:16, dir:"up", walk:0, moving:false};
-let target = null, pendingOpen = null;
+/* Visitantes que preguntan */
+const NPC_Q = {
+  t1:["¿Sirve para atender clientes por WhatsApp?","¿Lo armo con los documentos de mi empresa?"],
+  t2:["¿Esto sirve para mi cargo?","¿Cómo evito respuestas inventadas?"],
+  t3:["¿Por dónde empiezo con IA?","¿Cómo priorizo las iniciativas?"],
+  c1:["¿Necesito saber programar?","¿Cuántas horas puedo ahorrar?"],
+  c2:["¿Me ayuda a vender más?","¿Sirve para redes sociales?"],
+  c3:["¿Cómo manejo la resistencia al cambio?","¿Incluye una política de uso?"],
+  p1:["¿Cómo mido el retorno?","¿Cuánto tiempo toma el piloto?"],
+  p2:["¿Qué es un agente de IA?","¿Es seguro para mis datos?"],
+  p3:["¿Funciona con Excel?","¿Puedo hacer pronósticos?"]
+};
+const LOOKS = [
+  {shirt:"#2BB673", hair:"#2B1E16", skin:"#F2C29B"}, {shirt:"#8E44AD", hair:"#5A3A22", skin:"#C68E63"},
+  {shirt:"#F28C28", hair:"#111111", skin:"#8D5A3B"}, {shirt:"#16A3B8", hair:"#C9A15B", skin:"#F5D0B0"},
+  {shirt:"#6C757D", hair:"#3B2A1A", skin:"#E0AC85"}, {shirt:"#D63384", hair:"#1C1C1C", skin:"#B9774E"}
+];
+let li = 0;
+const look = () => LOOKS[(li++) % LOOKS.length];
+["4","20","40"].forEach(lv => scenes[lv].stands.forEach((s, i) => {
+  const q = NPC_Q[s.id];
+  scenes[lv].npcs.push({x:s.fx - 95, y:s.fy + 40, q:[q[0], q[1]], phase:i*2.6, ...look(), dir:"up"});
+  scenes[lv].npcs.push({x:s.fx + 92, y:s.fy + 68, q:[q[1], q[0]], phase:i*2.6 + 4.2, ...look(), dir:"up"});
+}));
+scenes.lobby.npcs.push({x:520, y:600, q:["¿En qué piso están los agentes de IA?","¿Es todo virtual?"], phase:1, ...look(), dir:"up"});
+scenes.lobby.npcs.push({x:1000, y:640, q:["¿Se puede adaptar a mi región?","¿Cómo empezamos?"], phase:5, ...look(), dir:"left"});
+
+const player = {x:750, y:740, r:16, dir:"up", walk:0, moving:false};
+let current = "lobby", target = null, pendingOpen = null, path = [], riding = false;
 const keys = {up:false,down:false,left:false,right:false};
-const visited = new Set();
+const visited = new Set(), greeted = new Set();
 let near = null, paused = true, t0 = performance.now(), time = 0;
-
-
-/* ---------- Rutas por pasillos ---------- */
-let path = [];
-const CORR = 905;
-const aisleFor = x => x < 600 ? COLS["4"]+30 : x < 1150 ? COLS["20"]+30 : COLS["40"]+420;
-function goToStand(s){
-  const pts = [], px = player.x, py = player.y;
-  if (py < CORR){ const a = aisleFor(px); pts.push({x:a,y:py},{x:a,y:CORR}); }
-  else if (py > 1076){
-    let sx = px;
-    stands.filter(e => e.kind !== "program").forEach(e => { if (px > e.x-24 && px < e.x+e.w+24) sx = (px-e.x < e.w/2) ? e.x-24 : e.x+e.w+24; });
-    pts.push({x:px,y:1110},{x:sx,y:1110},{x:sx,y:CORR});
-  } else pts.push({x:px,y:CORR});
-  if (s.kind === "program"){ const a = aisleFor(s.fx); pts.push({x:a,y:CORR},{x:a,y:s.fy},{x:s.fx,y:s.fy}); }
-  else pts.push({x:s.x-24,y:CORR},{x:s.x-24,y:s.fy},{x:s.fx,y:s.fy});
-  path = pts; target = path.shift(); pendingOpen = s;
-}
+const NOVA_POS = {x:750, y:560};
 
 /* ---------- Canvas ---------- */
 const cv = document.getElementById("game"), ctx = cv.getContext("2d");
@@ -279,13 +406,13 @@ let C = {};
 function readColors(){
   C = {floor:css("--floor"), floor2:css("--floor2"), surface:css("--surface"), ink:css("--ink"), muted:css("--muted"),
        line:css("--line"), sun:css("--sun"), red:css("--red"), cobalt:css("--cobalt"),
-       "4":css("--p4"), "20":css("--p20"), "40":css("--p40"), m:css("--red"), c:css("--cobalt")};
+       "4":css("--p4"), "20":css("--p20"), "40":css("--p40"), m:css("--red"), c:css("--cobalt"), lobby:css("--red"), paper:css("--paper")};
 }
 function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   VW = innerWidth; VH = innerHeight;
   cv.width = VW*DPR; cv.height = VH*DPR;
-  SCALE = Math.max(.55, Math.min(1, VW/1000, VH/760));
+  SCALE = Math.max(.62, Math.min(1, VW/520, VH/560));
 }
 addEventListener("resize", resize);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
@@ -298,31 +425,55 @@ function wrap(text, maxW){
   if (line) lines.push(line); return lines;
 }
 const darkText = lv => (lv === "4") ? "#1A1A1A" : "#FFFFFF";
+const floorColor = id => C[id === "lobby" ? "lobby" : id];
 
-function drawFloor(){
-  ctx.fillStyle = C.floor; ctx.fillRect(0,0,W,H);
+function drawPlant(x, y){
+  ctx.fillStyle = "#8A5A3B"; rr(x-16, y, 32, 28, 6); ctx.fill();
+  ctx.fillStyle = "#2E9E5B";
+  [[-12,-6,14],[10,-8,13],[0,-20,15],[-4,-2,12],[8,4,10]].forEach(([dx,dy,r]) => { ctx.beginPath(); ctx.arc(x+dx, y+dy, r, 0, Math.PI*2); ctx.fill(); });
+}
+
+function drawScene(){
+  const col = floorColor(current), f = FLOORS[current];
+  const FH = FHc();
+  ctx.fillStyle = C.floor; ctx.fillRect(0,0,FW,FH);
   ctx.fillStyle = C.floor2;
-  for (let x=0; x<W; x+=60) for (let y=0; y<H; y+=60) if (((x+y)/60)%2===0) ctx.fillRect(x,y,60,60);
-  // alfombras de pabellón
-  [["4","Talleres de 4 horas","Activar"],["20","Cursos de 20 horas","Construir capacidad"],["40","Programas de 40 horas","Transformar con un piloto"]].forEach(([lv,name,verb]) => {
-    const x = COLS[lv];
-    ctx.globalAlpha = .16; ctx.fillStyle = C[lv]; rr(x, 70, 450, 820, 28); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = C[lv]; rr(x, 70, 450, 92, 28); ctx.fill();
-    ctx.fillStyle = darkText(lv);
-    ctx.font = "800 40px 'Bricolage Grotesque', sans-serif"; ctx.fillText(lv+" h", x+26, 128);
-    ctx.font = "700 18px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText(name, x+130, 108);
-    ctx.font = "400 16px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText(verb, x+130, 132);
-  });
-  // escalera de altura (guiño al OVA): barras proporcionales en el pasillo central inferior
-  // entrada
-  ctx.fillStyle = C.ink; ctx.font = "800 34px 'Bricolage Grotesque', sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("Experiencias de aprendizaje en IA", W/2, 985);
-  ctx.font = "400 18px 'Atkinson Hyperlegible', sans-serif"; ctx.fillStyle = C.muted;
-  ctx.fillText("Propuesta de Oscar Moreno Contreras", W/2, 1015);
-  ctx.textAlign = "left";
-  ctx.fillStyle = C.red; rr(W/2-90, H-36, 180, 36, 10); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign="center";
-  ctx.fillText("Entrada", W/2, H-12); ctx.textAlign="left";
+  for (let i=0; i*80<FW; i++) for (let j=0; 150+j*80<FH; j++) if ((i+j)%2===0) ctx.fillRect(i*80,150+j*80,80,80);
+  ctx.globalAlpha = .08; ctx.fillStyle = col; ctx.fillRect(0,150,FW,FH-150); ctx.globalAlpha = 1;
+  // pared superior
+  ctx.fillStyle = C.surface; ctx.fillRect(0,0,FW,150);
+  ctx.fillStyle = col; ctx.fillRect(0,138,FW,12);
+  ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0,150); ctx.lineTo(FW,150); ctx.stroke();
+  if (current === "lobby"){
+    // directorio
+    ctx.fillStyle = "#141A3D"; rr(380, 16, 290, 116, 14); ctx.fill();
+    ctx.font = "700 14px 'Atkinson Hyperlegible', sans-serif";
+    [["40","Piso 3","Programas de 40 horas"],["20","Piso 2","Cursos de 20 horas"],["4","Piso 1","Talleres de 4 horas"]].forEach(([lv,n,l],i) => {
+      ctx.fillStyle = C[lv]; ctx.beginPath(); ctx.arc(400, 40+i*32, 7, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#FFFFFF"; ctx.fillText(n, 414, 45+i*32);
+      ctx.fillStyle = "#C6CBF2"; ctx.fillText(l, 476, 45+i*32);
+    });
+    // texto del piso
+    ctx.textAlign = "center";
+    ctx.fillStyle = C.ink; ctx.font = "800 36px 'Bricolage Grotesque', sans-serif"; ctx.fillText("Experiencias de aprendizaje en IA", FW/2, 262);
+    ctx.fillStyle = C.muted; ctx.font = "400 18px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText("Propuesta de Oscar Moreno Contreras para las Cámaras de Comercio", FW/2, 294);
+    // puertas de entrada
+    ctx.fillStyle = C.surface; ctx.fillRect(0, FH-36, FW, 36);
+    ctx.globalAlpha = .55; ctx.fillStyle = "#9FD3F2"; rr(FW/2-110, FH-36, 220, 36, 6); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = C.ink; ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText("Entrada", FW/2, FH-13);
+    ctx.textAlign = "left";
+    drawPlant(80, 720); drawPlant(1420, 720); drawPlant(620, 168); drawPlant(880, 168);
+  } else {
+    ctx.textAlign = "center";
+    ctx.fillStyle = C.ink; ctx.font = "800 38px 'Bricolage Grotesque', sans-serif"; ctx.fillText(f.name+": "+f.label, FW/2, 74);
+    ctx.fillStyle = C.muted; ctx.font = "400 18px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText(f.verb, FW/2, 106);
+    ctx.textAlign = "left";
+    // espacios de cada stand
+    scenes[current].stands.forEach(s => { ctx.globalAlpha = .14; ctx.fillStyle = col; rr(s.x-40, s.y-24, s.w+80, 340, 26); ctx.fill(); ctx.globalAlpha = 1; });
+    [480, 960].forEach(x => drawPlant(x, 168));
+    ctx.fillStyle = C.surface; ctx.fillRect(0, FH-40, FW, 40); ctx.fillStyle = col; ctx.fillRect(0, FH-40, FW, 6);
+    drawPlant(80, 740); drawPlant(1420, 740);
+  }
 }
 
 function drawHost(x,y,color){
@@ -330,98 +481,138 @@ function drawHost(x,y,color){
   ctx.fillStyle = "#F2C29B"; ctx.beginPath(); ctx.arc(x,y-6,10,0,Math.PI*2); ctx.fill();
   ctx.fillStyle = "#3A2A20"; ctx.beginPath(); ctx.arc(x,y-9,10,Math.PI,0); ctx.fill();
 }
-
 function drawStand(s){
-  const col = C[s.lv], isNear = near === s, bob = Math.sin(time*4)*4;
-  const wallH = s.h*.6;
+  const col = C[s.lv], isNear = near === s, bob = Math.sin(time*4)*4, wallH = s.h*.6;
   ctx.fillStyle = "rgba(10,15,60,.12)"; ctx.beginPath(); ctx.ellipse(s.fx, s.y+s.h+6, s.w/2, 14, 0, 0, Math.PI*2); ctx.fill();
   if (isNear){ ctx.lineWidth = 6; ctx.strokeStyle = C.sun; rr(s.x-6, s.y-6, s.w+12, s.h+12, 22); ctx.stroke(); }
-  // pared
   ctx.fillStyle = col; rr(s.x, s.y, s.w, wallH+10, 18); ctx.fill();
-  const tc = s.kind==="program" ? darkText(s.lv) : "#FFFFFF";
+  const tc = s.kind === "program" ? darkText(s.lv) : "#FFFFFF";
   ctx.fillStyle = tc;
-  if (s.kind === "program"){
-    ctx.font = "700 14px 'Atkinson Hyperlegible', sans-serif"; ctx.globalAlpha=.85;
-    ctx.fillText(LEVEL_NAME[s.lv], s.x+18, s.y+24); ctx.globalAlpha=1;
-  }
+  if (s.kind === "program"){ ctx.font = "700 14px 'Atkinson Hyperlegible', sans-serif"; ctx.globalAlpha = .85; ctx.fillText(LEVEL_NAME[s.lv], s.x+18, s.y+26); ctx.globalAlpha = 1; }
   ctx.font = "800 19px 'Bricolage Grotesque', sans-serif";
-  const label = s.kind==="program" ? s.prog.title : s.title;
-  wrap(label, s.w-100).slice(0,2).forEach((l,i) => ctx.fillText(l, s.x+18, s.y+(s.kind==="program"?48:34)+i*22));
-  // pantalla
+  const label = s.kind === "program" ? s.prog.title : s.title;
+  wrap(label, s.w-96).slice(0,3).forEach((l,i) => ctx.fillText(l, s.x+18, s.y+(s.kind==="program"?50:36)+i*22));
   ctx.fillStyle = "rgba(255,255,255,.22)"; rr(s.x+s.w-72, s.y+16, 54, 38, 6); ctx.fill();
-  ctx.fillStyle = tc; ctx.globalAlpha=.8;
-  for (let i=0;i<3;i++){ ctx.fillRect(s.x+s.w-64, s.y+24+i*9, 38-i*10, 4); } ctx.globalAlpha=1;
-  // anfitrión y mostrador
-  drawHost(s.x+s.w-48, s.y+wallH-6, s.kind==="contacto" ? C.sun : C.ink);
+  ctx.fillStyle = tc; ctx.globalAlpha = .8; for (let i=0;i<3;i++) ctx.fillRect(s.x+s.w-64, s.y+24+i*9, 38-i*10, 4); ctx.globalAlpha = 1;
+  drawHost(s.x+s.w-48, s.y+wallH-6, s.kind === "contacto" ? C.sun : C.ink);
   ctx.fillStyle = C.surface; rr(s.x+16, s.y+wallH, s.w-32, s.h-wallH, 12); ctx.fill();
   ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = col; ctx.fillRect(s.x+16, s.y+s.h-12, s.w-32, 6);
   ctx.fillStyle = C.muted; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "center";
   ctx.fillText(visited.has(s.id) ? "Visitado: toque para ver de nuevo" : (s.kind==="program" ? "Acérquese para conocer el programa" : s.kind==="metodo" ? "Acérquese para ver la metodología" : "Acérquese para conversar"), s.fx, s.y+wallH+(s.h-wallH)/2+2);
   ctx.textAlign = "left";
-  // sello
   if (visited.has(s.id)){
     ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(s.x+s.w-6, s.y+6, 16, 0, Math.PI*2); ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 3.5; ctx.beginPath();
-    ctx.moveTo(s.x+s.w-13, s.y+6); ctx.lineTo(s.x+s.w-8, s.y+11); ctx.lineTo(s.x+s.w+1, s.y+0); ctx.stroke();
+    ctx.moveTo(s.x+s.w-13, s.y+6); ctx.lineTo(s.x+s.w-8, s.y+11); ctx.lineTo(s.x+s.w+1, s.y); ctx.stroke();
   }
-  if (isNear){
-    ctx.fillStyle = C.sun; ctx.beginPath();
-    ctx.moveTo(s.fx-12, s.y-26+bob); ctx.lineTo(s.fx+12, s.y-26+bob); ctx.lineTo(s.fx, s.y-12+bob); ctx.fill();
-  }
+  if (isNear){ ctx.fillStyle = C.sun; ctx.beginPath(); ctx.moveTo(s.fx-12, s.y-26+bob); ctx.lineTo(s.fx+12, s.y-26+bob); ctx.lineTo(s.fx, s.y-12+bob); ctx.fill(); }
 }
-
-function drawPlayer(){
-  const {x,y,dir} = player, sw = player.moving ? Math.sin(player.walk)*6 : 0;
+function drawElevator(e){
+  const isNear = near === e;
+  if (isNear){ ctx.lineWidth = 6; ctx.strokeStyle = C.sun; rr(e.x-6, e.y-6, e.w+12, e.h+12, 18); ctx.stroke(); }
+  ctx.fillStyle = "#3A4170"; rr(e.x, e.y, e.w, e.h, 14); ctx.fill();
+  ctx.fillStyle = "#141A3D"; rr(e.x+e.w/2-40, e.y+8, 80, 24, 6); ctx.fill();
+  ctx.fillStyle = C.sun; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "center";
+  ctx.fillText(FLOORS[current].name, e.x+e.w/2, e.y+25);
+  const dw = (e.w-28)/2, dh = e.h-48;
+  ctx.fillStyle = "#C9CEEA"; ctx.fillRect(e.x+12, e.y+38, dw, dh); ctx.fillRect(e.x+16+dw, e.y+38, dw, dh);
+  ctx.fillStyle = "#9AA1C9"; ctx.fillRect(e.x+12+dw, e.y+38, 4, dh);
+  ctx.fillStyle = C.ink; ctx.font = "700 14px 'Atkinson Hyperlegible', sans-serif";
+  ctx.fillText("Ascensor", e.x+e.w/2, current === "lobby" ? e.y+e.h+20 : e.y-12);
+  ctx.textAlign = "left";
+  if (isNear){ const b = Math.sin(time*4)*4, ay = current === "lobby" ? e.y+e.h+40+b : e.y-40+b;
+    ctx.fillStyle = C.sun; ctx.beginPath(); ctx.moveTo(e.fx-12, ay); ctx.lineTo(e.fx+12, ay); ctx.lineTo(e.fx, ay+(current==="lobby"?-14:14)); ctx.fill(); }
+}
+function drawPerson(x, y, o, moving, walk, dir){
+  const sw = moving ? Math.sin(walk)*6 : 0;
   ctx.fillStyle = "rgba(10,15,60,.18)"; ctx.beginPath(); ctx.ellipse(x, y+18, 16, 6, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#1E2448";
-  ctx.fillRect(x-8, y+4, 6, 14+sw); ctx.fillRect(x+2, y+4, 6, 14-sw);
-  ctx.fillStyle = C.red; rr(x-13, y-16, 26, 24, 9); ctx.fill();
-  ctx.fillStyle = "#F2C29B"; ctx.beginPath(); ctx.arc(x, y-26, 12, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#2B1E16"; ctx.beginPath();
+  ctx.fillStyle = "#1E2448"; ctx.fillRect(x-8, y+4, 6, 14+sw); ctx.fillRect(x+2, y+4, 6, 14-sw);
+  ctx.fillStyle = o.shirt; rr(x-13, y-16, 26, 24, 9); ctx.fill();
+  ctx.fillStyle = o.skin; ctx.beginPath(); ctx.arc(x, y-26, 12, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = o.hair; ctx.beginPath();
   if (dir === "up") ctx.arc(x, y-27, 12.5, 0, Math.PI*2); else ctx.arc(x, y-30, 12, Math.PI, 0);
   ctx.fill();
-  if (dir !== "up"){
-    ctx.fillStyle = "#1E2448";
-    const ox = dir==="left" ? -4 : dir==="right" ? 4 : 0;
-    ctx.fillRect(x-5+ox, y-26, 3, 4); ctx.fillRect(x+3+ox, y-26, 3, 4);
-  }
-  ctx.fillStyle = C.ink; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign="center";
-  ctx.fillText("Usted", x, y-46); ctx.textAlign="left";
+  if (dir !== "up"){ ctx.fillStyle = "#1E2448"; const ox = dir==="left" ? -4 : dir==="right" ? 4 : 0;
+    ctx.fillRect(x-5+ox, y-26, 3, 4); ctx.fillRect(x+3+ox, y-26, 3, 4); }
+}
+const npcBob = n => Math.sin(time*2 + n.phase)*1.5;
+function npcBubble(n){
+  const cyc = (time + n.phase) % 9; if (cyc > 3.6) return null;
+  return n.q[Math.floor((time + n.phase)/9) % n.q.length];
+}
+function drawBubble(n){
+  const q = npcBubble(n); if (!q) return;
+  ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif";
+  const lines = wrap(q, 170), w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 22, h = lines.length*17 + 14;
+  const bx = Math.min(FW-w-6, Math.max(6, n.x - w/2)), by = n.y - 52 - h + npcBob(n);
+  ctx.fillStyle = C.surface; ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+  rr(bx, by, w, h, 12); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(n.x-7, by+h-1); ctx.lineTo(n.x, by+h+9); ctx.lineTo(n.x+7, by+h-1); ctx.fill();
+  ctx.fillStyle = C.ink; lines.forEach((l,i) => ctx.fillText(l, bx+11, by+21+i*17));
+}
+function drawRobot(){
+  const x = NOVA_POS.x, y = NOVA_POS.y + Math.sin(time*2.5)*5;
+  ctx.fillStyle = "rgba(10,15,60,.15)"; ctx.beginPath(); ctx.ellipse(x, NOVA_POS.y+40, 18, 6, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = C.cobalt; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y-34); ctx.lineTo(x, y-24); ctx.stroke();
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(x, y-36, 4, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = C.cobalt; rr(x-20, y-24, 40, 32, 12); ctx.fill();
+  ctx.fillStyle = C.sun; rr(x-14, y-17, 28, 15, 7); ctx.fill();
+  const bh = (time % 4) > 3.85 ? 1 : 5;
+  ctx.fillStyle = "#141A3D"; ctx.fillRect(x-8, y-12, 4, bh); ctx.fillRect(x+4, y-12, 4, bh);
+  ctx.fillStyle = C.cobalt; rr(x-12, y+10, 24, 16, 8); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("Nova: toque para preguntar", x, y-48); ctx.textAlign = "left";
 }
 
 /* ---------- Movimiento ---------- */
+const sceneObstacles = () => [...scenes[current].stands, scenes[current].elev];
 function blocked(x,y){
-  if (x < 20 || y < 20 || x > W-20 || y > H-20) return true;
-  return stands.some(s => x > s.x-player.r && x < s.x+s.w+player.r && y > s.y-player.r && y < s.y+s.h+player.r-4);
+  const r = player.r;
+  if (x < 24 || x > FW-24 || y < 150+r+20 || y > FHc()-44-r) return true;
+  return sceneObstacles().some(s => x > s.x-r && x < s.x+s.w+r && y > s.y-r && y < s.y+s.h+r-4);
+}
+function lineClear(ax, ay, bx, by){
+  const d = Math.hypot(bx-ax, by-ay), n = Math.ceil(d/12);
+  for (let i=1; i<=n; i++){ const t = i/n; if (blocked(ax+(bx-ax)*t, ay+(by-ay)*t)) return false; }
+  return true;
+}
+function goToStandLocal(s){
+  const c = scenes[current].corr;
+  if (lineClear(player.x, player.y, s.fx, s.fy)) path = [];
+  else path = [{x:player.x, y:c}, {x:s.fx, y:c}];
+  path.push({x:s.fx, y:s.fy});
+  target = path.shift(); pendingOpen = s;
+}
+function travelTo(s){
+  if (s.scene !== current) rideTo(s.scene, () => goToStandLocal(s));
+  else goToStandLocal(s);
 }
 function step(dt){
   let dx = (keys.right?1:0)-(keys.left?1:0), dy = (keys.down?1:0)-(keys.up?1:0);
   if (dx||dy){ target = null; pendingOpen = null; path = []; }
   else if (target){
     const tx = target.x-player.x, ty = target.y-player.y, d = Math.hypot(tx,ty);
-    if (d < 6 && path.length){ target = path.shift(); }
+    if (d < 6 && path.length) target = path.shift();
     else if (d < 6){ target = null; if (pendingOpen){ const s = pendingOpen; pendingOpen = null; openStand(s); } }
     else { dx = tx/d; dy = ty/d; }
   }
   const len = Math.hypot(dx,dy); player.moving = len > 0;
   if (len){
     dx/=len; dy/=len; const sp = 280*dt;
-    const nx = player.x + dx*sp, ny = player.y + dy*sp;
-    let moved = false;
+    const nx = player.x + dx*sp, ny = player.y + dy*sp; let moved = false;
     if (!blocked(nx, player.y)){ player.x = nx; moved = true; }
     if (!blocked(player.x, ny)){ player.y = ny; moved = true; }
     if (!moved && target){ target = null; pendingOpen = null; path = []; }
     player.dir = Math.abs(dx) > Math.abs(dy) ? (dx>0?"right":"left") : (dy>0?"down":"up");
     player.walk += dt*14;
   }
-  // stand cercano
   near = null; let best = 120;
-  stands.forEach(s => { const d = Math.hypot(player.x-s.fx, player.y-s.fy); if (d < best){ best = d; near = s; } });
+  sceneObstacles().forEach(s => { const d = Math.hypot(player.x-s.fx, player.y-s.fy); if (d < best){ best = d; near = s; } });
   const pr = document.getElementById("prompt");
   if (near && !paused){
     const coarse = matchMedia("(pointer:coarse)").matches;
-    const name = near.kind==="program" ? near.prog.title : near.title;
+    const name = near.kind === "program" ? near.prog.title : near.kind === "elevator" ? "Ascensor" : near.title;
     pr.innerHTML = coarse ? `Abrir: ${name}` : `<kbd>E</kbd>Abrir: ${name}`;
     pr.style.display = "block";
   } else pr.style.display = "none";
@@ -429,18 +620,73 @@ function step(dt){
 
 function frame(now){
   const dt = Math.min(.05, (now-t0)/1000); t0 = now; time += dt;
-  if (!paused){ step(dt); checkPavilion(); }
+  if (!paused) step(dt);
   const vw = VW/SCALE, vh = VH/SCALE;
-  cam.x = Math.max(0, Math.min(W-vw, player.x - vw/2)); if (vw > W) cam.x = (W-vw)/2;
-  cam.y = Math.max(0, Math.min(H-vh, player.y - vh/2)); if (vh > H) cam.y = (H-vh)/2;
+  cam.x = vw > FW ? (FW-vw)/2 : Math.max(0, Math.min(FW-vw, player.x - vw/2));
+  const FH = FHc(), hud = 66/SCALE;
+  cam.y = vh >= FH + hud ? -hud - (vh - FH - hud)/2 : Math.max(-hud, Math.min(FH-vh, player.y - vh/2));
   ctx.setTransform(DPR*SCALE,0,0,DPR*SCALE,-cam.x*DPR*SCALE,-cam.y*DPR*SCALE);
-  ctx.fillStyle = C.floor; ctx.fillRect(cam.x, cam.y, vw, vh);
-  drawFloor();
-  const behind = stands.filter(s => s.y+s.h < player.y), front = stands.filter(s => s.y+s.h >= player.y);
-  behind.forEach(drawStand); drawRobot(); drawPlayer(); front.forEach(drawStand);
+  ctx.fillStyle = C.paper; ctx.fillRect(cam.x, cam.y, vw, vh);
+  drawScene();
+  const sc = scenes[current], items = [];
+  sc.stands.forEach(s => items.push({y:s.y+s.h, f:() => drawStand(s)}));
+  items.push({y:sc.elev.y+sc.elev.h, f:() => drawElevator(sc.elev)});
+  sc.npcs.forEach(n => items.push({y:n.y, f:() => drawPerson(n.x, n.y+npcBob(n), n, false, 0, n.dir)}));
+  if (current === "lobby") items.push({y:NOVA_POS.y+20, f:drawRobot});
+  items.push({y:player.y, f:() => { drawPerson(player.x, player.y, {shirt:C.red, hair:"#2B1E16", skin:"#F2C29B"}, player.moving, player.walk, player.dir);
+    ctx.fillStyle = C.ink; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign="center"; ctx.fillText("Usted", player.x, player.y-46); ctx.textAlign="left"; }});
+  items.sort((a,b) => a.y-b.y).forEach(i => i.f());
+  sc.npcs.forEach(drawBubble);
   if (target){ ctx.strokeStyle = C.sun; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(target.x, target.y, 10+Math.sin(time*8)*2, 0, Math.PI*2); ctx.stroke(); }
   requestAnimationFrame(frame);
 }
+
+/* ---------- Ascensor ---------- */
+const lift = document.getElementById("lift");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setFloorLabels(){
+  const f = FLOORS[current];
+  document.getElementById("floor-short").textContent = f.name;
+  document.getElementById("floor-long").textContent = current === "lobby" ? "Lobby: recepción y contacto" : `${f.name}: ${f.label}`;
+}
+function enterScene(id){
+  current = id; const e = scenes[id].elev;
+  player.x = e.fx; player.y = e.fy; player.dir = id === "lobby" ? "down" : "up";
+  target = null; path = []; pendingOpen = null; setFloorLabels();
+}
+async function rideTo(id, then){
+  if (riding || id === current) { if (then) then(); return; }
+  riding = true; pause(true);
+  const up = FLOORS[id].n > FLOORS[current].n;
+  document.getElementById("lift-dir").textContent = up ? "Subiendo a" : "Bajando a";
+  document.getElementById("lift-floor").textContent = FLOORS[id].name;
+  document.getElementById("lift-label").textContent = FLOORS[id].label;
+  lift.style.setProperty("--fc", floorColor(id));
+  lift.classList.add("show");
+  await wait(30); lift.classList.add("closed");
+  await wait(reduce ? 200 : 1000);
+  enterScene(id);
+  lift.classList.remove("closed");
+  await wait(reduce ? 50 : 500);
+  lift.classList.remove("show"); riding = false;
+  if (![...document.querySelectorAll("dialog")].some(x => x.open) && !botOpen) pause(false);
+  if (id !== "lobby" && !greeted.has(id)){ greeted.add(id); miniSay(FLOOR_MSG[id]); }
+  if (then) then();
+}
+const liftDlg = document.getElementById("liftdlg");
+function openElevator(){
+  document.getElementById("lift-list").innerHTML = [...ORDER].reverse().map(id => {
+    const f = FLOORS[id], here = id === current;
+    const n = id === "lobby" ? "Metodología y contacto" : `${PROGRAMS.filter(p => p.lv === id && visited.has(p.id)).length} de 3 programas visitados`;
+    return `<button data-floor="${id}" ${here ? "disabled" : ""} style="--fc:${floorColor(id)}">
+      <i></i><span><b>${f.name}</b> ${f.label}<small>${here ? "Usted está aquí" : n}</small></span></button>`;
+  }).join("");
+  show(liftDlg);
+}
+document.getElementById("lift-list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-floor]"); if (!b) return;
+  liftDlg.close(); rideTo(b.dataset.floor);
+});
 
 /* ---------- Entrada ---------- */
 const KEYMAP = {ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right"};
@@ -454,10 +700,14 @@ addEventListener("blur", () => Object.keys(keys).forEach(k => keys[k] = false));
 cv.addEventListener("pointerdown", e => {
   if (paused) return;
   const wx = e.clientX/SCALE + cam.x, wy = e.clientY/SCALE + cam.y;
-  const s = stands.find(s => wx > s.x && wx < s.x+s.w && wy > s.y && wy < s.y+s.h);
+  const sc = scenes[current];
+  const npc = sc.npcs.find(n => Math.hypot(wx-n.x, wy-(n.y-14)) < 30);
+  if (npc){ const q = npcBubble(npc) || npc.q[0]; openBot(); ask(q); return; }
+  if (current === "lobby" && Math.hypot(wx-NOVA_POS.x, wy-NOVA_POS.y) < 40){ startBot(); return; }
+  const s = sceneObstacles().find(s => wx > s.x && wx < s.x+s.w && wy > s.y && wy < s.y+s.h);
   if (s){
     if (Math.hypot(player.x-s.fx, player.y-s.fy) < 120) openStand(s);
-    else goToStand(s);
+    else goToStandLocal(s);
   } else if (!blocked(wx,wy)){ path = []; target = {x:wx, y:wy}; pendingOpen = null; }
 });
 document.querySelectorAll(".pad button").forEach(b => {
@@ -472,12 +722,13 @@ const info = document.getElementById("info"), infoC = document.getElementById("i
 function pause(v){ paused = v; if (v) Object.keys(keys).forEach(k => keys[k] = false); }
 function show(dlg){ pause(true); dlg.showModal(); }
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => {
-  if (![...document.querySelectorAll("dialog")].some(x => x.open)) pause(false);
+  if (![...document.querySelectorAll("dialog")].some(x => x.open) && !botOpen) pause(false);
 }));
 document.addEventListener("click", e => { if (e.target.matches("[data-close]")) e.target.closest("dialog").close(); });
 
 const tagStyle = lv => `background:${C[lv]};color:${darkText(lv)}`;
 function openStand(s){
+  if (s.kind === "elevator"){ openElevator(); return; }
   if (s.kind === "program"){
     const p = s.prog;
     infoC.innerHTML = `
@@ -523,93 +774,170 @@ function openStand(s){
 }
 
 function updatePassport(){
-  document.getElementById("count").textContent = `Pasaporte ${visited.size}/9`;
+  document.getElementById("count").textContent = `${visited.size}/9`;
   document.getElementById("dots").innerHTML = PROGRAMS.map(p => `<i class="l${p.lv} ${visited.has(p.id)?"on":""}"></i>`).join("");
   if (visited.size === 9){ const t = document.getElementById("toast"); t.style.display = "flex"; setTimeout(() => t.style.display = "none", 12000); }
 }
 
+/* ---------- Nova, robot guía ---------- */
+const bot = document.getElementById("bot"), botMsgs = document.getElementById("bot-msgs"), botReplies = document.getElementById("bot-replies");
+const fab = document.getElementById("fab"), botQ = document.getElementById("bot-q");
+const MAIL = "ofmcontreras@gmail.com";
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ ]/g," ");
+let botOpen = false, busy = false;
+
+function scrollMsgs(){ botMsgs.scrollTop = botMsgs.scrollHeight; }
+async function say(text){
+  const t = document.createElement("div"); t.className = "msg typing"; t.innerHTML = "<i></i><i></i><i></i>";
+  botMsgs.appendChild(t); scrollMsgs(); await wait(500 + Math.min(text.length, 160)*7);
+  t.className = "msg"; t.textContent = text; scrollMsgs();
+}
+function userSays(text){ const m = document.createElement("div"); m.className = "msg me"; m.textContent = text; botMsgs.appendChild(m); scrollMsgs(); }
+function replies(list){
+  botReplies.innerHTML = "";
+  list.forEach((r, i) => {
+    let el;
+    if (r.href){ el = document.createElement("a"); el.href = r.href; if (r.href.startsWith("http")){ el.target = "_blank"; el.rel = "noopener"; } }
+    else { el = document.createElement("button"); el.type = "button"; el.addEventListener("click", r.fn); }
+    el.textContent = r.label; el.style.animationDelay = (i*.06)+"s"; botReplies.appendChild(el);
+  });
+}
+const mailto = q => `mailto:${MAIL}?subject=${encodeURIComponent("Pregunta sobre la Ruta 4-20-40")}&body=${encodeURIComponent(q ? "Hola Oscar, tengo esta pregunta: " + q : "Hola Oscar, quisiera agendar una reunión.")}`;
+const go = s => ({label:"Llévame al stand", fn: () => { closeBot(); travelTo(s); }});
+const standById = id => ALL_STANDS.find(s => s.id === id);
+
+/* Base de conocimiento */
+const PROG_KEYS = {
+  t1:["asistente","gpt","gem","chatbot","bot de atencion","whatsapp","documentos de mi empresa"],
+  t2:["prompt","instruccion","instrucciones","pedirle a la ia","productividad personal","mi cargo","inventad"],
+  t3:["radar","oportunidad","oportunidades","junta directiva","prioriz","por donde empiezo","por donde empezar con ia"],
+  c1:["automatiz","sin codigo","no code","flujo","power automate","make","zapier","n8n","proceso","procesos","operaciones","administrativ","ahorr"],
+  c2:["venta","ventas","marketing","mercadeo","comercial","cliente","clientes","servicio al cliente","redes sociales","contenido","vender"],
+  c3:["liderazgo","lider","cambio","talento humano","recursos humanos","rrhh","cultura","equipo","adopcion","politica de uso","resistencia"],
+  p1:["transformacion","estrategia","directivo","gerencia","gerente","piloto empresarial","hoja de ruta estrategica","el piloto"],
+  p2:["agente","agentes","agentica","agentico"],
+  p3:["datos","analitica","dashboard","tablero","power bi","excel","finanzas","financiero","pronostico","indicadores de negocio","decisiones"]
+};
+const INTENTS = [
+  {k:["hola","buenas","buen dia","buenos dias","buenas tardes","saludos"], a:() => ["¡Hola! Pregúnteme por los programas, la duración, la modalidad, la certificación o cómo empezar."]},
+  {k:["quien eres","que eres","eres un robot","eres una ia","como te llamas"], a:() => ["Soy Nova, la guía de este edificio. Conozco los 9 programas de la Ruta 4-20-40 y le ayudo a encontrar el adecuado."]},
+  {k:["virtual","presencial","modalidad","en linea","online","remoto","sincron","grabad","grabacion","lms","plataforma"], a:() => ["Todo es 100 % virtual: sesiones en vivo, aula LMS con materiales, foros y entregas, y grabaciones disponibles."]},
+  {k:["cuanto dura","duracion","horas","horario","sesiones","cuantas sesiones","tiempo","semanas"], a:() => ["Hay tres alturas: talleres de 4 horas en una sesión, cursos de 20 horas (16 en vivo y 4 autónomas) y programas de 40 horas (30 en vivo y 10 de mentoría y trabajo autónomo)."]},
+  {k:["certific","diploma","constancia","titulo","aval"], a:() => ["Los programas se certifican con la Cámara de Comercio. Los de 40 horas incluyen proyecto final presentado en un demo day."]},
+  {k:["precio","costo","cuesta","valor","tarifa","inversion","presupuesto","pagar","cotiza"], a:() => ["La inversión depende del número de cohortes y del formato, abierto o in company. Oscar la presenta en la reunión con una propuesta a la medida."], r:() => [{label:"Agendar reunión", href:mailto()}]},
+  {k:["cupo","cupos","grupo","grupos","participantes","cuantas personas","tamano"], a:() => ["Se recomiendan grupos de 25 a 35 participantes para sostener la práctica guiada."]},
+  {k:["in company","cerrad","exclusiv","cluster","sector","sectores","region","regional","personaliz","adapt","a la medida","medida"], a:() => ["Cada programa puede ofrecerse abierto (multiempresa) o cerrado para una empresa o un clúster, con casos de los sectores de su región."]},
+  {k:["herramient","chatgpt","copilot","gemini","claude","software","licencia","aplicacion","apps"], a:() => ["Se trabaja con herramientas de uso empresarial como ChatGPT, Copilot, Gemini, Power Automate, Make, n8n y Power BI, priorizando las que la empresa ya tiene o versiones de acceso gratuito."]},
+  {k:["requisit","conocimiento previo","saber programar","programar","programacion","codigo","principiante","basico","nivel","experiencia previa"], a:() => ["No se requiere saber programar. Un diagnóstico de entrada ubica a cada participante y ajusta los ejemplos a su nivel."]},
+  {k:["metodolog","como se aprende","como aprenden","practica","reto","demo day","pedagog","aprendizaje"], a:() => ["Aprendizaje basado en retos: 70 % práctica y 30 % concepto. Cada participante trabaja un caso real de su empresa y lo convierte en un entregable."], r:() => [go(standById("metodo"))]},
+  {k:["datos personales","privacidad","seguridad","ley","1581","etica","confidencial","riesgo","riesgos","responsable","seguro","mis datos"], a:() => ["El uso responsable está en todos los niveles: protección de datos personales (Ley 1581 de 2012), propiedad intelectual y supervisión humana de la IA."]},
+  {k:["piloto","empezar","comenzar","primer paso","lanzar","arrancar","iniciar","implementar"], a:() => ["Se propone empezar con un taller abierto de 4 horas, luego una cohorte de 20 horas, un informe de resultados a 30 días y después escalar a 40 horas e in company."]},
+  {k:["impacto","indicador","indicadores","medir","medicion","resultado","resultados","roi","retorno","beneficio"], a:() => ["Se miden entregables implementados a 30 días, horas ahorradas reportadas, satisfacción y conversión de taller a curso."]},
+  {k:["oscar","quien propone","consultor","contacto","correo","email","reunion","agendar","linkedin","hablar con","llamar"], a:() => ["Oscar Moreno Contreras es consultor en transformación digital, especializado en consultoría y formación virtual para empresas."], r:() => [{label:"Agendar reunión", href:mailto()},{label:"Ver LinkedIn", href:"https://www.linkedin.com/in/omorenoc/"}]},
+  {k:["que programa","cual programa","cual me sirve","recomienda","recomiendas","recomendacion","cual curso","que curso","me conviene"], a:() => ["Con gusto le recomiendo uno. ¿Qué área quiere fortalecer?"], r:() => areaChips()},
+  {k:["gracias","perfecto","excelente","genial","listo"], a:() => ["¡Con gusto! Siga recorriendo los pisos; aquí estaré si surge otra pregunta."]}
+];
+const AREAS = [["Gerencia","t3","p1"],["Ventas y marketing","c2","c2"],["Procesos","c1","p2"],["Talento humano","c3","c3"],["Finanzas y datos","t2","p3"],["Tecnología","t1","p2"]];
+function areaChips(){
+  return AREAS.map(([label, a, b]) => ({label, fn: async () => {
+    userSays(label); replies([]);
+    const pa = standById(a), pb = standById(b);
+    if (a === b) await say(`Para ${label.toLowerCase()} le recomiendo «${pa.prog.title}» (${LEVEL_NAME[pa.lv].toLowerCase()}).`);
+    else await say(`Para empezar, «${pa.prog.title}» (${LEVEL_NAME[pa.lv].toLowerCase()}). Para ir a fondo, «${pb.prog.title}» (${LEVEL_NAME[pb.lv].toLowerCase()}).`);
+    replies(a === b ? [go(pa)] : [{label:"Ir al primero", fn: () => { closeBot(); travelTo(pa); }},{label:"Ir al segundo", fn: () => { closeBot(); travelTo(pb); }}]);
+  }}));
+}
+function score(q, keys){ return keys.reduce((n, k) => n + (q.includes(k) ? (k.includes(" ") ? 2 : 1) : 0), 0); }
+async function answer(raw){
+  const q = " " + norm(raw) + " ";
+  let best = null, bestScore = 0;
+  INTENTS.forEach(it => { const sc = score(q, it.k); if (sc > bestScore){ best = it; bestScore = sc; } });
+  const progHits = Object.entries(PROG_KEYS).map(([id, k]) => [id, score(q, k)]).filter(x => x[1] > 0).sort((a,b) => b[1]-a[1]);
+  if (progHits.length && progHits[0][1] >= bestScore){
+    const s = standById(progHits[0][0]), p = s.prog;
+    await say(`Le recomiendo «${p.title}», ${LEVEL_NAME[p.lv].toLowerCase()}. Objetivo: ${p.goal.charAt(0).toLowerCase() + p.goal.slice(1)}`);
+    await say(`La empresa se lleva: ${p.deliver.charAt(0).toLowerCase() + p.deliver.slice(1)}`);
+    const extra = progHits.slice(1,2).map(([id]) => { const o = standById(id); return {label:`Ver también: ${o.prog.title}`, fn: () => { closeBot(); travelTo(o); }}; });
+    replies([go(s), ...extra]);
+  } else if (best){
+    for (const line of best.a()) await say(line);
+    replies(best.r ? best.r() : starterChips());
+  } else {
+    await say("Esa pregunta merece una respuesta de Oscar. Puedo enviársela por correo para que le responda directamente.");
+    replies([{label:"Enviar mi pregunta a Oscar", href:mailto(raw)}, ...starterChips().slice(0,2)]);
+  }
+}
+function starterChips(){
+  return ["¿Cuánto duran?","¿Es virtual?","¿Qué programa me sirve?","¿Cómo empezamos?"].map(t => ({label:t, fn: () => ask(t)}));
+}
+async function ask(text){
+  if (busy || !text.trim()) return; busy = true;
+  userSays(text); replies([]); await answer(text); busy = false;
+}
+document.getElementById("bot-form").addEventListener("submit", e => { e.preventDefault(); const t = botQ.value; botQ.value = ""; ask(t); });
+document.getElementById("bot-close").addEventListener("click", () => closeBot());
+fab.addEventListener("click", () => openBot());
+
+
+/* Teclado en móviles: el chat se mantiene visible sobre el teclado */
+if (window.visualViewport){
+  const fit = () => {
+    const vv = visualViewport, kbH = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+    if (kbH > 80){ bot.style.bottom = (kbH + 8) + "px"; bot.style.maxHeight = (vv.height - 16) + "px"; }
+    else { bot.style.bottom = ""; bot.style.maxHeight = ""; }
+    scrollMsgs();
+  };
+  visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit);
+}
+
+function openBot(){
+  botOpen = true; pause(true); bot.style.display = "flex"; fab.style.display = "none";
+  document.querySelector(".pad").style.visibility = "hidden";
+}
+async function startBot(){
+  openBot(); botMsgs.innerHTML = ""; botReplies.innerHTML = ""; busy = true;
+  await wait(300);
+  await say("¡Hola! Soy Nova, su guía en este edificio de IA empresarial.");
+  await say("Este edificio tiene 3 pisos, uno por nivel: 4, 20 y 40 horas. Tome el ascensor, pregunte a los visitantes o escríbame.");
+  replies([{label:"Llévame a los talleres de 4 h", fn: () => { closeBot(); travelTo(standById("t1")); }},
+           {label:"¿Qué programa me sirve?", fn: () => ask("¿Qué programa me sirve?")},
+           {label:"Exploro por mi cuenta", fn: () => closeBot()}]);
+  busy = false;
+  if (!matchMedia("(pointer:coarse)").matches) botQ.focus();
+}
+function closeBot(){
+  botOpen = false; bot.style.display = "none"; fab.style.display = "flex";
+  document.querySelector(".pad").style.visibility = "";
+  if (![...document.querySelectorAll("dialog")].some(x => x.open)) pause(false);
+}
+
+
 const listDlg = document.getElementById("listdlg");
 document.getElementById("btn-list").addEventListener("click", () => {
-  document.getElementById("list").innerHTML = stands.map(s =>
-    `<button data-id="${s.id}"><span>${s.kind==="program" ? s.prog.title : s.title}</span><small>${s.kind==="program" ? LEVEL_NAME[s.lv] : ""}${visited.has(s.id) ? " · visitado" : ""}</small></button>`).join("");
+  document.getElementById("list").innerHTML = [...ORDER].reverse().map(id => {
+    const f = FLOORS[id];
+    return `<h3 class="list-floor" style="--fc:${floorColor(id)}">${f.name}: ${id === "lobby" ? "recepción" : f.label.toLowerCase()}</h3>` +
+      scenes[id].stands.map(s => `<button data-id="${s.id}"><span>${s.kind==="program" ? s.prog.title : s.title}</span><small>${visited.has(s.id) ? "Visitado" : ""}</small></button>`).join("");
+  }).join("");
   show(listDlg);
 });
 document.getElementById("list").addEventListener("click", e => {
   const b = e.target.closest("button[data-id]"); if (!b) return;
-  const s = stands.find(x => x.id === b.dataset.id);
-  listDlg.close(); player.x = s.fx; player.y = s.fy; player.dir = "up"; openStand(s);
+  const s = standById(b.dataset.id); listDlg.close();
+  rideTo(s.scene, () => { player.x = s.fx; player.y = s.fy; player.dir = "up"; openStand(s); });
 });
-const welcome = document.getElementById("welcome");
-document.getElementById("btn-help").addEventListener("click", () => startBot());
-document.getElementById("start").addEventListener("click", () => welcome.close());
+document.getElementById("btn-help").addEventListener("click", () => { if (!botOpen) startBot(); });
 
-
-/* ---------- Nova, robot guía ---------- */
-const bot = document.getElementById("bot"), botMsgs = document.getElementById("bot-msgs"), botReplies = document.getElementById("bot-replies");
-const wait = ms => new Promise(r => setTimeout(r, ms));
-async function say(text){
-  const t = document.createElement("div"); t.className = "msg typing"; t.innerHTML = "<i></i><i></i><i></i>";
-  botMsgs.appendChild(t); await wait(650 + text.length*8);
-  t.className = "msg"; t.textContent = text;
-}
-async function startBot(){
-  pause(true); botMsgs.innerHTML = ""; botReplies.innerHTML = ""; bot.style.display = "flex";
-  document.querySelector(".pad").style.visibility = "hidden";
-  await wait(300);
-  await say("¡Hola! Soy Nova, su guía en esta feria de IA empresarial.");
-  await say("Hay 9 programas en 3 pabellones: 4, 20 y 40 horas. Cada stand muestra lo que la empresa se lleva.");
-  await say("Camine con las flechas o tocando el piso. ¿Por dónde empezamos?");
-  [["Llévame a los talleres de 4 h", () => goToStand(stands[0])],
-   ["Ver todos los stands", () => document.getElementById("btn-list").click()],
-   ["Exploro por mi cuenta", () => {}]
-  ].forEach(([label, fn], i) => {
-    const b = document.createElement("button"); b.textContent = label; b.style.animationDelay = (i*.08)+"s";
-    b.addEventListener("click", () => { closeBot(); fn(); });
-    botReplies.appendChild(b);
-  });
-  botReplies.querySelector("button").focus();
-}
-function closeBot(){
-  bot.style.display = "none"; document.querySelector(".pad").style.visibility = "";
-  pause(false);
-}
-const PAV_MSG = {
-  "4":"Pabellón de 4 horas: aquí se activa la IA con un entregable en una sola sesión.",
-  "20":"Pabellón de 20 horas: equipos que construyen capacidad con un reto real.",
-  "40":"Pabellón de 40 horas: estrategia, agentes y datos con un piloto en marcha."
-};
-const greeted = new Set(); let miniTimer;
+let miniTimer;
 function miniSay(text){
   const m = document.getElementById("bot-mini"); document.getElementById("bot-mini-text").textContent = text;
-  m.style.display = "flex"; clearTimeout(miniTimer); miniTimer = setTimeout(() => m.style.display = "none", 4500);
-}
-function checkPavilion(){
-  for (const lv of ["4","20","40"]){
-    if (!greeted.has(lv) && player.x > COLS[lv] && player.x < COLS[lv]+450 && player.y > 70 && player.y < 890){
-      greeted.add(lv); miniSay(PAV_MSG[lv]);
-    }
-  }
-}
-function drawRobot(){
-  const x = 780, y = 1110 + Math.sin(time*2.5)*5;
-  ctx.fillStyle = "rgba(10,15,60,.15)"; ctx.beginPath(); ctx.ellipse(x, 1150, 18, 6, 0, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = C.cobalt; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y-34); ctx.lineTo(x, y-24); ctx.stroke();
-  ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(x, y-36, 4, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = C.cobalt; rr(x-20, y-24, 40, 32, 12); ctx.fill();
-  ctx.fillStyle = C.sun; rr(x-14, y-17, 28, 15, 7); ctx.fill();
-  const blinkH = (time % 4) > 3.85 ? 1 : 5;
-  ctx.fillStyle = "#141A3D"; ctx.fillRect(x-8, y-12, 4, blinkH); ctx.fillRect(x+4, y-12, 4, blinkH);
-  ctx.fillStyle = C.cobalt; rr(x-12, y+10, 24, 16, 8); ctx.fill();
-  ctx.fillStyle = C.ink; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("Nova", x, y-46); ctx.textAlign = "left";
+  m.style.display = "flex"; clearTimeout(miniTimer); miniTimer = setTimeout(() => m.style.display = "none", 5000);
 }
 
 /* ---------- Inicio ---------- */
-readColors(); resize(); updatePassport();
-document.fonts.ready.then(() => {
-  requestAnimationFrame(frame);
-  startBot();
-});
+readColors(); resize(); updatePassport(); setFloorLabels();
+document.fonts.ready.then(() => { requestAnimationFrame(frame); startBot(); });
 </script>
 </body>
 </html>

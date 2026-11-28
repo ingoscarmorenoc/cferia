@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feria Ruta 4-20-40 | IA empresarial para Cámaras de Comercio</title>
+<meta name="description" content="Recorra la feria virtual de programas de IA empresarial propuesta por Oscar Moreno Contreras para las Cámaras de Comercio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#1F2FBF; --sun:#FFC83D; --red:#E5383B; --paper:#F6F7FC; --surface:#FFFFFF;
+  --ink:#141A3D; --muted:#4F567A; --line:#D9DCEE; --floor:#E9ECF8; --floor2:#DFE3F4;
+  --p4:#FFC83D; --p20:#5B6BFF; --p40:#1F2FBF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --cobalt:#8C98FF; --sun:#FFD25E; --red:#FF6B6D; --paper:#0C1030; --surface:#151A45;
+    --ink:#EEF0FF; --muted:#B3B8DD; --line:#2A3170; --floor:#11163D; --floor2:#171D4D;
+    --p4:#FFD25E; --p20:#6E7BFF; --p40:#3946D6;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+
+/* HUD */
+.hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;
+  padding:calc(.8rem + env(safe-area-inset-top,0px)) 1rem 0;pointer-events:none}
+.hud > *{pointer-events:auto}
+.brand{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.6rem 1rem}
+.brand strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;display:block}
+.brand span{font-size:.85rem;color:var(--muted)}
+.right{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.passport{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.55rem .9rem;display:flex;align-items:center;gap:.7rem}
+.passport b{font-size:.95rem;white-space:nowrap}
+.dots{display:grid;grid-template-columns:repeat(9,12px);gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.dots i.on{border-color:transparent}
+.dots i.l4.on{background:var(--p4)} .dots i.l20.on{background:var(--p20)} .dots i.l40.on{background:var(--p40)}
+.icon-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:.6rem .9rem;
+  font:700 .92rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+
+.prompt{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:.75rem 1.3rem;font-weight:700;border:none;
+  font-family:inherit;font-size:1rem;cursor:pointer;display:none;max-width:calc(100% - 2rem);box-shadow:0 8px 24px rgba(10,15,60,.25)}
+.prompt kbd{background:var(--sun);color:#1A1A1A;border-radius:6px;padding:.05rem .45rem;margin-right:.4rem;font-family:inherit}
+
+/* Control táctil */
+.pad{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:none;
+  grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:4px}
+.pad button{background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:14px;
+  color:var(--ink);font-size:1.3rem;touch-action:none}
+.pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .r{grid-column:3;grid-row:2}.pad .d{grid-column:2;grid-row:3}
+@media (pointer:coarse){.pad{display:grid}.prompt{left:auto;right:1rem;transform:none;bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))}}
+
+/* Diálogos */
+dialog{margin:auto;border:none;border-radius:24px;background:var(--surface);color:var(--ink);padding:0;
+  width:min(720px,calc(100% - 1.5rem));max-height:calc(100% - 2rem);box-shadow:0 30px 80px rgba(5,10,50,.35)}
+dialog::backdrop{background:rgba(8,12,45,.55);backdrop-filter:blur(3px)}
+.d-head{padding:1.8rem 1.8rem 1.2rem;position:relative}
+.d-head .tag{display:inline-block;border-radius:999px;padding:.3rem .8rem;font-weight:700;font-size:.9rem;margin-bottom:.8rem}
+.d-head h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+.d-head .who{color:var(--muted);margin-top:.5rem}
+.d-body{padding:0 1.8rem 1.8rem;overflow:auto;line-height:1.6}
+.d-body h3{font-size:1.1rem;margin:1.1rem 0 .4rem}
+.d-body ol{padding-left:1.3rem;display:grid;gap:.25rem}
+.deliver{background:var(--sun);color:#1A1A1A;border-radius:16px;padding:1.2rem;margin-top:1.4rem}
+.deliver strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;margin-bottom:.3rem}
+.d-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;padding:.8rem 1.25rem;border-radius:999px;font:700 1rem "Atkinson Hyperlegible",sans-serif;
+  text-decoration:none;border:2px solid var(--cobalt);cursor:pointer}
+.btn.primary{background:var(--cobalt);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--cobalt)}
+.close{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:1.4rem;cursor:pointer}
+
+/* Bienvenida */
+#welcome .d-head{background:var(--cobalt);color:#fff;border-radius:24px 24px 0 0;padding-bottom:1.8rem}
+#welcome .d-head p{color:#DDE1FF;margin-top:.8rem;max-width:52ch;line-height:1.55}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.howto div{border:1px solid var(--line);border-radius:16px;padding:1rem}
+.howto b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;margin-bottom:.3rem}
+.howto p{color:var(--muted);font-size:.95rem}
+@media (max-width:620px){.howto{grid-template-columns:1fr}}
+
+.list{display:grid;gap:.5rem;margin-top:.5rem}
+.list button{display:flex;justify-content:space-between;gap:1rem;align-items:center;text-align:left;background:var(--paper);
+  border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;color:var(--ink);font:700 .98rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.list small{color:var(--muted);font-weight:400;white-space:nowrap}
+
+.toast{position:fixed;left:50%;top:calc(5.5rem + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  background:var(--sun);color:#1A1A1A;border-radius:18px;padding:1rem 1.2rem;display:none;gap:1rem;align-items:center;
+  box-shadow:0 12px 40px rgba(10,15,60,.3);width:min(560px,calc(100% - 2rem))}
+.toast p{font-weight:700;line-height:1.35}
+.toast a{background:#1A1A1A;color:#fff;border-radius:999px;padding:.6rem 1rem;text-decoration:none;font-weight:700;white-space:nowrap}
+
+/* Robot guía */
+.bot{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:min(380px,calc(100% - 2rem));
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(8,12,45,.3);
+  display:none;flex-direction:column;overflow:hidden;z-index:30;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.bot-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--cobalt);color:#fff}
+.bot-head b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;display:block}
+.bot-head span{font-size:.82rem;color:#DDE1FF}
+.bot-head .live{width:9px;height:9px;border-radius:50%;background:#3DDC84;display:inline-block;margin-right:.35rem}
+.bot-msgs{padding:1rem;display:flex;flex-direction:column;gap:.55rem;min-height:120px}
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:.6rem .9rem;max-width:88%;
+  line-height:1.45;font-size:.98rem;animation:pop .3s ease-out}
+.typing{display:inline-flex;gap:4px;padding:.75rem .9rem}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.bot-replies{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 1rem 1rem}
+.bot-replies button{border:2px solid var(--cobalt);background:transparent;color:var(--cobalt);border-radius:999px;
+  padding:.5rem .85rem;font:700 .92rem "Atkinson Hyperlegible",sans-serif;cursor:pointer;animation:pop .3s ease-out both}
+.bot-replies button:first-child{background:var(--cobalt);color:var(--paper)}
+.avatar{width:44px;height:44px;flex:none}
+.avatar .eye{animation:wink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes wink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bot-mini{position:fixed;left:50%;top:calc(5.3rem + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  display:none;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.4rem 1rem .4rem .4rem;box-shadow:0 12px 30px rgba(8,12,45,.2);max-width:calc(100% - 2rem);animation:pop .35s ease-out;font-size:.95rem}
+.bot-mini .avatar{width:36px;height:36px}
+@media (prefers-reduced-motion:reduce){.bot,.msg,.bot-mini,.bot-replies button,.typing i,.avatar .eye{animation:none}}
+</style>
+</head>
+<body>
+
+<canvas id="game" aria-label="Feria virtual con los stands de los programas. Use la lista de stands para una navegación sin juego."></canvas>
+
+<div class="hud">
+  <div class="brand"><strong>Feria Ruta 4-20-40</strong><span>IA empresarial para Cámaras de Comercio</span></div>
+  <div class="right">
+    <div class="passport" title="Stands de programas visitados"><b id="count">Pasaporte 0/9</b><div class="dots" id="dots"></div></div>
+    <button class="icon-btn" id="btn-list">Lista de stands</button>
+    <button class="icon-btn" id="btn-help" aria-label="Cómo jugar">?</button>
+  </div>
+</div>
+
+<button class="prompt" id="prompt"></button>
+
+<div class="pad" aria-hidden="true">
+  <button class="u" data-k="up">▲</button><button class="l" data-k="left">◀</button>
+  <button class="r" data-k="right">▶</button><button class="d" data-k="down">▼</button>
+</div>
+
+<div class="toast" id="toast" role="status"><p>Recorrido completo: conoció los 9 programas. ¿Agendamos una conversación?</p>
+  <a href="mailto:ofmcontreras@gmail.com?subject=Ruta%204-20-40%20%7C%20C%C3%A1mara%20de%20Comercio">Agendar reunión</a></div>
+
+
+<div class="bot" id="bot" role="dialog" aria-label="Nova, guía de la feria" aria-live="polite">
+  <div class="bot-head"><svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="5" r="3.5" fill="#E5383B"/><rect x="6" y="11" width="36" height="30" rx="12" fill="#fff"/><rect x="11" y="17" width="26" height="15" rx="7.5" fill="#FFC83D"/><circle class="eye" cx="18.5" cy="24.5" r="2.8" fill="#141A3D"/><circle class="eye" cx="29.5" cy="24.5" r="2.8" fill="#141A3D"/><path d="M20 36 Q24 38.5 28 36" stroke="#1F2FBF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Nova</b><span><i class="live"></i>Guía virtual de la feria</span></div></div>
+  <div class="bot-msgs" id="bot-msgs"></div>
+  <div class="bot-replies" id="bot-replies"></div>
+</div>
+<div class="bot-mini" id="bot-mini" role="status"><svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#1F2FBF" stroke-width="2.5"/><circle cx="24" cy="5" r="3.5" fill="#E5383B"/><rect x="6" y="11" width="36" height="30" rx="12" fill="#1F2FBF"/><rect x="11" y="17" width="26" height="15" rx="7.5" fill="#FFC83D"/><circle class="eye" cx="18.5" cy="24.5" r="2.8" fill="#141A3D"/><circle class="eye" cx="29.5" cy="24.5" r="2.8" fill="#141A3D"/><path d="M20 36 Q24 38.5 28 36" stroke="#1F2FBF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span id="bot-mini-text"></span></div>
+
+<dialog id="welcome">
+  <div class="d-head">
+    <h2>Bienvenida a la feria de experiencias de aprendizaje en IA</h2>
+    <p>Nueve programas virtuales para empresas, organizados en tres pabellones: talleres de 4 horas, cursos de 20 horas y programas de 40 horas. Recorra los stands y descubra qué se lleva cada empresa.</p>
+  </div>
+  <div class="d-body">
+    <div class="howto">
+      <div><b>Caminar</b><p>Flechas o teclas W, A, S, D. También puede hacer clic o tocar el piso.</p></div>
+      <div><b>Abrir un stand</b><p>Acérquese y presione E o Enter, o haga clic directamente sobre el stand.</p></div>
+      <div><b>Completar el pasaporte</b><p>Cada stand visitado suma un sello. Al reunir los 9 se habilita la reunión.</p></div>
+    </div>
+    <div class="d-actions"><button class="btn primary" id="start">Entrar a la feria</button></div>
+    <p style="color:var(--muted);font-size:.9rem;margin-top:1rem">Propuesta de Oscar Moreno Contreras, Consultor en Transformación Digital.</p>
+  </div>
+</dialog>
+
+<dialog id="info"><div id="info-content"></div></dialog>
+
+<dialog id="listdlg">
+  <div class="d-head"><h2>Stands de la feria</h2><p class="who">Abra cualquier stand sin recorrer el mapa.</p>
+    <button class="close" data-close aria-label="Cerrar">×</button></div>
+  <div class="d-body"><div class="list" id="list"></div></div>
+</dialog>
+
+<script>
+/* ---------- Contenido ---------- */
+const LEVEL_NAME = {"4":"Taller de 4 horas","20":"Curso de 20 horas","40":"Programa de 40 horas"};
+const LEVEL_FORMAT = {
+  "4":"Una sesión en vivo de 4 horas (o dos de 2 horas), con diagnóstico de entrada.",
+  "20":"16 horas en vivo y 4 de trabajo autónomo en LMS, con demo day y seguimiento a 30 días.",
+  "40":"30 horas en vivo y 10 de trabajo autónomo y mentoría, con proyecto final, demo day y certificación de la Cámara de Comercio."
+};
+const PROGRAMS = [
+  {id:"t1",lv:"4",title:"Tu asistente de IA en 4 horas",who:"Emprendedores, dueños de MiPymes y líderes de área",
+   goal:"Configurar un asistente personalizado (GPT, Gem o agente de Copilot) que responda con la información de la propia empresa.",
+   modules:["Qué es un asistente personalizado y para qué sirve","Instrucciones y base de conocimiento de la empresa","Casos de atención al cliente, ventas y procesos internos","Cuidados con datos sensibles"],
+   deliver:"Un asistente funcionando, probado con preguntas reales del negocio."},
+  {id:"t2",lv:"4",title:"Prompting estratégico por rol",who:"Colaboradores de gerencia, área comercial y operaciones",
+   goal:"Dominar técnicas de instrucción para obtener resultados profesionales y verificables en las tareas del cargo.",
+   modules:["Estructura de una buena instrucción","Encadenamiento de tareas","Análisis de documentos y datos","Verificación de errores y sesgos","Laboratorio por rol"],
+   deliver:"Kit personal de 15 instrucciones validadas para las tareas recurrentes del cargo."},
+  {id:"t3",lv:"4",title:"Radar de oportunidades de IA",who:"Gerentes generales, juntas directivas y dueños de empresa",
+   goal:"Identificar y priorizar dónde la IA genera valor en la propia organización.",
+   modules:["Panorama de IA generativa y agéntica en 2026","Casos de empresas latinoamericanas","Matriz de impacto y esfuerzo","Riesgos y uso responsable"],
+   deliver:"Mapa priorizado con tres iniciativas de IA y el primer paso de cada una."},
+  {id:"c1",lv:"20",title:"Automatización inteligente sin código",who:"Líderes de procesos administrativos, financieros y operativos",
+   goal:"Diseñar flujos automatizados que integren IA con las herramientas que la empresa ya usa: correo, hojas de cálculo, CRM y formularios.",
+   modules:["Mapeo de procesos y selección de candidatos a automatizar","Herramientas sin código: Power Automate, Make, Zapier, n8n","IA dentro del flujo: clasificar, resumir y extraer datos","Control, costos y mantenimiento"],
+   deliver:"Un flujo automatizado funcionando en un proceso real, con estimación de horas ahorradas al mes."},
+  {id:"c2",lv:"20",title:"IA para ventas, marketing y servicio",who:"Equipos comerciales, de mercadeo y de servicio al cliente",
+   goal:"Aplicar IA en todo el ciclo del cliente, desde la prospección hasta la posventa.",
+   modules:["Investigación de mercado y perfiles de cliente","Contenido multicanal y piezas visuales","Prospección, propuestas comerciales y seguimiento","Asistentes de atención y análisis de satisfacción"],
+   deliver:"Plan comercial de 90 días con piezas, mensajes y un asistente de atención listos para usar."},
+  {id:"c3",lv:"20",title:"Liderazgo para la adopción de IA",who:"Gerentes, líderes de talento humano y mandos medios",
+   goal:"Liderar la adopción de IA en los equipos cuidando cultura, productividad y bienestar.",
+   modules:["Impacto de la IA en roles y competencias","Diseño de pilotos y métricas de adopción","Resistencia al cambio, comunicación y aprendizaje continuo","Política interna de uso responsable"],
+   deliver:"Hoja de ruta de adopción para un área, con una política de uso lista para aprobación."},
+  {id:"p1",lv:"40",title:"Transformación empresarial con IA",who:"Equipos directivos (2 o 3 personas por empresa)",
+   goal:"Diseñar e iniciar la estrategia de IA de la organización con un piloto medible.",
+   modules:["IA generativa y agéntica para directivos","Diagnóstico de madurez digital y de datos","Priorización de casos de uso","Modelo de negocio, costos y retorno","Selección de proveedores y herramientas","Gobierno, riesgos y cumplimiento","Diseño y lanzamiento del piloto","Métricas y escalamiento"],
+   deliver:"Estrategia de IA de la empresa con un piloto en marcha y su tablero de indicadores."},
+  {id:"p2",lv:"40",title:"Agentes de IA para la empresa",who:"Líderes de innovación, tecnología, operaciones y emprendedores digitales",
+   goal:"Diseñar, construir y gobernar agentes de IA que ejecuten tareas de negocio bajo supervisión humana.",
+   modules:["De asistentes a agentes: conceptos y arquitectura","Diseño del agente: objetivos, herramientas y límites","Conexión con datos y aplicaciones","Plataformas sin código y de bajo código","Pruebas, supervisión y control de errores","Seguridad y privacidad","Costos y medición de desempeño","Despliegue en un proceso real"],
+   deliver:"Un agente funcional en un proceso de la empresa (cotizaciones, atención de primer nivel o conciliaciones) con protocolo de supervisión."},
+  {id:"p3",lv:"40",title:"Analítica de datos con IA para decidir",who:"Profesionales de finanzas, planeación, operaciones y comercial, sin programación",
+   goal:"Convertir los datos de la empresa en decisiones usando IA para análisis, visualización y pronóstico.",
+   modules:["Cultura y calidad de datos","Preparación de datos con apoyo de IA","Análisis exploratorio conversacional","Tableros en Power BI, Looker Studio o Excel con Copilot","Pronósticos y escenarios","Narrativa ejecutiva de datos","Privacidad y ética","Integración en la rutina de gestión"],
+   deliver:"Tablero de decisión con recomendaciones, presentado como informe ejecutivo a la gerencia."}
+];
+
+/* ---------- Mundo ---------- */
+const W = 1800, H = 1240;
+const COLS = {"4":150,"20":675,"40":1200};      // x inicial de cada pabellón (ancho 450)
+const ROWS = [200, 440, 680];
+const SW = 330, SH = 140;
+const stands = [];
+PROGRAMS.forEach(p => {
+  const i = PROGRAMS.filter(q => q.lv === p.lv).indexOf(p);
+  stands.push({id:p.id, kind:"program", lv:p.lv, prog:p, x:COLS[p.lv] + (450-SW)/2, y:ROWS[i], w:SW, h:SH});
+});
+stands.push({id:"metodo", kind:"metodo", lv:"m", x:260, y:930, w:300, h:130, title:"Cómo se aprende en la ruta"});
+stands.push({id:"contacto", kind:"contacto", lv:"c", x:1240, y:930, w:300, h:130, title:"Conversemos: agende su reunión"});
+stands.forEach(s => { s.fx = s.x + s.w/2; s.fy = s.y + s.h + 34; });
+
+const player = {x:900, y:1150, r:16, dir:"up", walk:0, moving:false};
+let target = null, pendingOpen = null;
+const keys = {up:false,down:false,left:false,right:false};
+const visited = new Set();
+let near = null, paused = true, t0 = performance.now(), time = 0;
+
+
+/* ---------- Rutas por pasillos ---------- */
+let path = [];
+const CORR = 905;
+const aisleFor = x => x < 600 ? COLS["4"]+30 : x < 1150 ? COLS["20"]+30 : COLS["40"]+420;
+function goToStand(s){
+  const pts = [], px = player.x, py = player.y;
+  if (py < CORR){ const a = aisleFor(px); pts.push({x:a,y:py},{x:a,y:CORR}); }
+  else if (py > 1076){
+    let sx = px;
+    stands.filter(e => e.kind !== "program").forEach(e => { if (px > e.x-24 && px < e.x+e.w+24) sx = (px-e.x < e.w/2) ? e.x-24 : e.x+e.w+24; });
+    pts.push({x:px,y:1110},{x:sx,y:1110},{x:sx,y:CORR});
+  } else pts.push({x:px,y:CORR});
+  if (s.kind === "program"){ const a = aisleFor(s.fx); pts.push({x:a,y:CORR},{x:a,y:s.fy},{x:s.fx,y:s.fy}); }
+  else pts.push({x:s.x-24,y:CORR},{x:s.x-24,y:s.fy},{x:s.fx,y:s.fy});
+  path = pts; target = path.shift(); pendingOpen = s;
+}
+
+/* ---------- Canvas ---------- */
+const cv = document.getElementById("game"), ctx = cv.getContext("2d");
+let DPR = 1, VW = 0, VH = 0, SCALE = 1, cam = {x:0,y:0};
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+let C = {};
+function readColors(){
+  C = {floor:css("--floor"), floor2:css("--floor2"), surface:css("--surface"), ink:css("--ink"), muted:css("--muted"),
+       line:css("--line"), sun:css("--sun"), red:css("--red"), cobalt:css("--cobalt"),
+       "4":css("--p4"), "20":css("--p20"), "40":css("--p40"), m:css("--red"), c:css("--cobalt")};
+}
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  VW = innerWidth; VH = innerHeight;
+  cv.width = VW*DPR; cv.height = VH*DPR;
+  SCALE = Math.max(.55, Math.min(1, VW/1000, VH/760));
+}
+addEventListener("resize", resize);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
+
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function wrap(text, maxW){
+  const words = text.split(" "), lines = []; let line = "";
+  words.forEach(w => { const t = line ? line+" "+w : w;
+    if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; });
+  if (line) lines.push(line); return lines;
+}
+const darkText = lv => (lv === "4") ? "#1A1A1A" : "#FFFFFF";
+
+function drawFloor(){
+  ctx.fillStyle = C.floor; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = C.floor2;
+  for (let x=0; x<W; x+=60) for (let y=0; y<H; y+=60) if (((x+y)/60)%2===0) ctx.fillRect(x,y,60,60);
+  // alfombras de pabellón
+  [["4","Talleres de 4 horas","Activar"],["20","Cursos de 20 horas","Construir capacidad"],["40","Programas de 40 horas","Transformar con un piloto"]].forEach(([lv,name,verb]) => {
+    const x = COLS[lv];
+    ctx.globalAlpha = .16; ctx.fillStyle = C[lv]; rr(x, 70, 450, 820, 28); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = C[lv]; rr(x, 70, 450, 92, 28); ctx.fill();
+    ctx.fillStyle = darkText(lv);
+    ctx.font = "800 40px 'Bricolage Grotesque', sans-serif"; ctx.fillText(lv+" h", x+26, 128);
+    ctx.font = "700 18px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText(name, x+130, 108);
+    ctx.font = "400 16px 'Atkinson Hyperlegible', sans-serif"; ctx.fillText(verb, x+130, 132);
+  });
+  // escalera de altura (guiño al OVA): barras proporcionales en el pasillo central inferior
+  // entrada
+  ctx.fillStyle = C.ink; ctx.font = "800 34px 'Bricolage Grotesque', sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("Experiencias de aprendizaje en IA", W/2, 985);
+  ctx.font = "400 18px 'Atkinson Hyperlegible', sans-serif"; ctx.fillStyle = C.muted;
+  ctx.fillText("Propuesta de Oscar Moreno Contreras", W/2, 1015);
+  ctx.textAlign = "left";
+  ctx.fillStyle = C.red; rr(W/2-90, H-36, 180, 36, 10); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign="center";
+  ctx.fillText("Entrada", W/2, H-12); ctx.textAlign="left";
+}
+
+function drawHost(x,y,color){
+  ctx.fillStyle = color; rr(x-11,y,22,22,8); ctx.fill();
+  ctx.fillStyle = "#F2C29B"; ctx.beginPath(); ctx.arc(x,y-6,10,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#3A2A20"; ctx.beginPath(); ctx.arc(x,y-9,10,Math.PI,0); ctx.fill();
+}
+
+function drawStand(s){
+  const col = C[s.lv], isNear = near === s, bob = Math.sin(time*4)*4;
+  const wallH = s.h*.6;
+  ctx.fillStyle = "rgba(10,15,60,.12)"; ctx.beginPath(); ctx.ellipse(s.fx, s.y+s.h+6, s.w/2, 14, 0, 0, Math.PI*2); ctx.fill();
+  if (isNear){ ctx.lineWidth = 6; ctx.strokeStyle = C.sun; rr(s.x-6, s.y-6, s.w+12, s.h+12, 22); ctx.stroke(); }
+  // pared
+  ctx.fillStyle = col; rr(s.x, s.y, s.w, wallH+10, 18); ctx.fill();
+  const tc = s.kind==="program" ? darkText(s.lv) : "#FFFFFF";
+  ctx.fillStyle = tc;
+  if (s.kind === "program"){
+    ctx.font = "700 14px 'Atkinson Hyperlegible', sans-serif"; ctx.globalAlpha=.85;
+    ctx.fillText(LEVEL_NAME[s.lv], s.x+18, s.y+24); ctx.globalAlpha=1;
+  }
+  ctx.font = "800 19px 'Bricolage Grotesque', sans-serif";
+  const label = s.kind==="program" ? s.prog.title : s.title;
+  wrap(label, s.w-100).slice(0,2).forEach((l,i) => ctx.fillText(l, s.x+18, s.y+(s.kind==="program"?48:34)+i*22));
+  // pantalla
+  ctx.fillStyle = "rgba(255,255,255,.22)"; rr(s.x+s.w-72, s.y+16, 54, 38, 6); ctx.fill();
+  ctx.fillStyle = tc; ctx.globalAlpha=.8;
+  for (let i=0;i<3;i++){ ctx.fillRect(s.x+s.w-64, s.y+24+i*9, 38-i*10, 4); } ctx.globalAlpha=1;
+  // anfitrión y mostrador
+  drawHost(s.x+s.w-48, s.y+wallH-6, s.kind==="contacto" ? C.sun : C.ink);
+  ctx.fillStyle = C.surface; rr(s.x+16, s.y+wallH, s.w-32, s.h-wallH, 12); ctx.fill();
+  ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = col; ctx.fillRect(s.x+16, s.y+s.h-12, s.w-32, 6);
+  ctx.fillStyle = C.muted; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "center";
+  ctx.fillText(visited.has(s.id) ? "Visitado: toque para ver de nuevo" : (s.kind==="program" ? "Acérquese para conocer el programa" : s.kind==="metodo" ? "Acérquese para ver la metodología" : "Acérquese para conversar"), s.fx, s.y+wallH+(s.h-wallH)/2+2);
+  ctx.textAlign = "left";
+  // sello
+  if (visited.has(s.id)){
+    ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(s.x+s.w-6, s.y+6, 16, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 3.5; ctx.beginPath();
+    ctx.moveTo(s.x+s.w-13, s.y+6); ctx.lineTo(s.x+s.w-8, s.y+11); ctx.lineTo(s.x+s.w+1, s.y+0); ctx.stroke();
+  }
+  if (isNear){
+    ctx.fillStyle = C.sun; ctx.beginPath();
+    ctx.moveTo(s.fx-12, s.y-26+bob); ctx.lineTo(s.fx+12, s.y-26+bob); ctx.lineTo(s.fx, s.y-12+bob); ctx.fill();
+  }
+}
+
+function drawPlayer(){
+  const {x,y,dir} = player, sw = player.moving ? Math.sin(player.walk)*6 : 0;
+  ctx.fillStyle = "rgba(10,15,60,.18)"; ctx.beginPath(); ctx.ellipse(x, y+18, 16, 6, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#1E2448";
+  ctx.fillRect(x-8, y+4, 6, 14+sw); ctx.fillRect(x+2, y+4, 6, 14-sw);
+  ctx.fillStyle = C.red; rr(x-13, y-16, 26, 24, 9); ctx.fill();
+  ctx.fillStyle = "#F2C29B"; ctx.beginPath(); ctx.arc(x, y-26, 12, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#2B1E16"; ctx.beginPath();
+  if (dir === "up") ctx.arc(x, y-27, 12.5, 0, Math.PI*2); else ctx.arc(x, y-30, 12, Math.PI, 0);
+  ctx.fill();
+  if (dir !== "up"){
+    ctx.fillStyle = "#1E2448";
+    const ox = dir==="left" ? -4 : dir==="right" ? 4 : 0;
+    ctx.fillRect(x-5+ox, y-26, 3, 4); ctx.fillRect(x+3+ox, y-26, 3, 4);
+  }
+  ctx.fillStyle = C.ink; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign="center";
+  ctx.fillText("Usted", x, y-46); ctx.textAlign="left";
+}
+
+/* ---------- Movimiento ---------- */
+function blocked(x,y){
+  if (x < 20 || y < 20 || x > W-20 || y > H-20) return true;
+  return stands.some(s => x > s.x-player.r && x < s.x+s.w+player.r && y > s.y-player.r && y < s.y+s.h+player.r-4);
+}
+function step(dt){
+  let dx = (keys.right?1:0)-(keys.left?1:0), dy = (keys.down?1:0)-(keys.up?1:0);
+  if (dx||dy){ target = null; pendingOpen = null; path = []; }
+  else if (target){
+    const tx = target.x-player.x, ty = target.y-player.y, d = Math.hypot(tx,ty);
+    if (d < 6 && path.length){ target = path.shift(); }
+    else if (d < 6){ target = null; if (pendingOpen){ const s = pendingOpen; pendingOpen = null; openStand(s); } }
+    else { dx = tx/d; dy = ty/d; }
+  }
+  const len = Math.hypot(dx,dy); player.moving = len > 0;
+  if (len){
+    dx/=len; dy/=len; const sp = 280*dt;
+    const nx = player.x + dx*sp, ny = player.y + dy*sp;
+    let moved = false;
+    if (!blocked(nx, player.y)){ player.x = nx; moved = true; }
+    if (!blocked(player.x, ny)){ player.y = ny; moved = true; }
+    if (!moved && target){ target = null; pendingOpen = null; path = []; }
+    player.dir = Math.abs(dx) > Math.abs(dy) ? (dx>0?"right":"left") : (dy>0?"down":"up");
+    player.walk += dt*14;
+  }
+  // stand cercano
+  near = null; let best = 120;
+  stands.forEach(s => { const d = Math.hypot(player.x-s.fx, player.y-s.fy); if (d < best){ best = d; near = s; } });
+  const pr = document.getElementById("prompt");
+  if (near && !paused){
+    const coarse = matchMedia("(pointer:coarse)").matches;
+    const name = near.kind==="program" ? near.prog.title : near.title;
+    pr.innerHTML = coarse ? `Abrir: ${name}` : `<kbd>E</kbd>Abrir: ${name}`;
+    pr.style.display = "block";
+  } else pr.style.display = "none";
+}
+
+function frame(now){
+  const dt = Math.min(.05, (now-t0)/1000); t0 = now; time += dt;
+  if (!paused){ step(dt); checkPavilion(); }
+  const vw = VW/SCALE, vh = VH/SCALE;
+  cam.x = Math.max(0, Math.min(W-vw, player.x - vw/2)); if (vw > W) cam.x = (W-vw)/2;
+  cam.y = Math.max(0, Math.min(H-vh, player.y - vh/2)); if (vh > H) cam.y = (H-vh)/2;
+  ctx.setTransform(DPR*SCALE,0,0,DPR*SCALE,-cam.x*DPR*SCALE,-cam.y*DPR*SCALE);
+  ctx.fillStyle = C.floor; ctx.fillRect(cam.x, cam.y, vw, vh);
+  drawFloor();
+  const behind = stands.filter(s => s.y+s.h < player.y), front = stands.filter(s => s.y+s.h >= player.y);
+  behind.forEach(drawStand); drawRobot(); drawPlayer(); front.forEach(drawStand);
+  if (target){ ctx.strokeStyle = C.sun; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(target.x, target.y, 10+Math.sin(time*8)*2, 0, Math.PI*2); ctx.stroke(); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Entrada ---------- */
+const KEYMAP = {ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right"};
+addEventListener("keydown", e => {
+  if (paused) return;
+  if (KEYMAP[e.code]){ keys[KEYMAP[e.code]] = true; e.preventDefault(); }
+  if ((e.code==="KeyE" || e.code==="Enter" || e.code==="Space") && near){ e.preventDefault(); openStand(near); }
+});
+addEventListener("keyup", e => { if (KEYMAP[e.code]) keys[KEYMAP[e.code]] = false; });
+addEventListener("blur", () => Object.keys(keys).forEach(k => keys[k] = false));
+cv.addEventListener("pointerdown", e => {
+  if (paused) return;
+  const wx = e.clientX/SCALE + cam.x, wy = e.clientY/SCALE + cam.y;
+  const s = stands.find(s => wx > s.x && wx < s.x+s.w && wy > s.y && wy < s.y+s.h);
+  if (s){
+    if (Math.hypot(player.x-s.fx, player.y-s.fy) < 120) openStand(s);
+    else goToStand(s);
+  } else if (!blocked(wx,wy)){ path = []; target = {x:wx, y:wy}; pendingOpen = null; }
+});
+document.querySelectorAll(".pad button").forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener("pointerdown", e => { e.preventDefault(); keys[k] = true; });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev => b.addEventListener(ev, () => keys[k] = false));
+});
+document.getElementById("prompt").addEventListener("click", () => near && openStand(near));
+
+/* ---------- Diálogos ---------- */
+const info = document.getElementById("info"), infoC = document.getElementById("info-content");
+function pause(v){ paused = v; if (v) Object.keys(keys).forEach(k => keys[k] = false); }
+function show(dlg){ pause(true); dlg.showModal(); }
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => {
+  if (![...document.querySelectorAll("dialog")].some(x => x.open)) pause(false);
+}));
+document.addEventListener("click", e => { if (e.target.matches("[data-close]")) e.target.closest("dialog").close(); });
+
+const tagStyle = lv => `background:${C[lv]};color:${darkText(lv)}`;
+function openStand(s){
+  if (s.kind === "program"){
+    const p = s.prog;
+    infoC.innerHTML = `
+      <div class="d-head"><span class="tag" style="${tagStyle(p.lv)}">${LEVEL_NAME[p.lv]}</span>
+        <h2>${p.title}</h2><p class="who">Dirigido a: ${p.who}</p>
+        <button class="close" data-close aria-label="Cerrar">×</button></div>
+      <div class="d-body">
+        <h3>Objetivo</h3><p>${p.goal}</p>
+        <h3>Contenidos</h3><ol>${p.modules.map(m=>`<li>${m}</li>`).join("")}</ol>
+        <h3>Formato</h3><p>${LEVEL_FORMAT[p.lv]}</p>
+        <div class="deliver"><strong>La empresa se lleva</strong>${p.deliver}</div>
+        <div class="d-actions"><button class="btn primary" data-close>Seguir recorriendo</button></div>
+      </div>`;
+    if (!visited.has(s.id)){ visited.add(s.id); updatePassport(); }
+  } else if (s.kind === "metodo"){
+    infoC.innerHTML = `
+      <div class="d-head"><span class="tag" style="background:${C.red};color:#fff">Metodología</span>
+        <h2>Cómo se aprende en la ruta</h2><p class="who">Aprendizaje basado en retos: cada participante trabaja un caso real de su empresa desde la primera sesión.</p>
+        <button class="close" data-close aria-label="Cerrar">×</button></div>
+      <div class="d-body">
+        <h3>70 % práctica, 30 % concepto</h3><p>Sesiones en vivo con práctica guiada en herramientas reales y aula LMS para materiales, foros y entregas.</p>
+        <h3>Componentes</h3><ol>
+          <li>Diagnóstico de entrada de madurez en IA</li><li>Kit de instrucciones y plantillas por rol y sector</li>
+          <li>Reto aplicado con retroalimentación del facilitador</li><li>Demo day virtual en los cursos de 20 y 40 horas</li>
+          <li>Seguimiento a 30 días con indicadores de impacto</li><li>Uso responsable: Ley 1581 de 2012, propiedad intelectual y supervisión humana</li></ol>
+        <h3>Piloto sugerido</h3><p>Un taller abierto de 4 horas como lanzamiento, una primera cohorte de 20 horas, informe de resultados a 30 días y escalamiento a programas de 40 horas, versiones por clúster e in company.</p>
+        <div class="d-actions"><button class="btn primary" data-close>Seguir recorriendo</button></div>
+      </div>`;
+  } else {
+    infoC.innerHTML = `
+      <div class="d-head"><span class="tag" style="background:${C.cobalt};color:var(--paper)">Contacto</span>
+        <h2>Oscar Moreno Contreras</h2><p class="who">Consultor en Transformación Digital. Consultoría y formación virtual para empresas.</p>
+        <button class="close" data-close aria-label="Cerrar">×</button></div>
+      <div class="d-body">
+        <p>Ha recorrido ${visited.size} de 9 programas. Conversemos sobre cuál conviene lanzar primero en su Cámara de Comercio y cómo adaptarlo a los sectores de su región.</p>
+        <div class="d-actions">
+          <a class="btn primary" href="mailto:ofmcontreras@gmail.com?subject=Ruta%204-20-40%20%7C%20C%C3%A1mara%20de%20Comercio">Agendar una reunión</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/omorenoc/" target="_blank" rel="noopener">Ver perfil en LinkedIn</a>
+        </div>
+      </div>`;
+  }
+  show(info);
+}
+
+function updatePassport(){
+  document.getElementById("count").textContent = `Pasaporte ${visited.size}/9`;
+  document.getElementById("dots").innerHTML = PROGRAMS.map(p => `<i class="l${p.lv} ${visited.has(p.id)?"on":""}"></i>`).join("");
+  if (visited.size === 9){ const t = document.getElementById("toast"); t.style.display = "flex"; setTimeout(() => t.style.display = "none", 12000); }
+}
+
+const listDlg = document.getElementById("listdlg");
+document.getElementById("btn-list").addEventListener("click", () => {
+  document.getElementById("list").innerHTML = stands.map(s =>
+    `<button data-id="${s.id}"><span>${s.kind==="program" ? s.prog.title : s.title}</span><small>${s.kind==="program" ? LEVEL_NAME[s.lv] : ""}${visited.has(s.id) ? " · visitado" : ""}</small></button>`).join("");
+  show(listDlg);
+});
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  const s = stands.find(x => x.id === b.dataset.id);
+  listDlg.close(); player.x = s.fx; player.y = s.fy; player.dir = "up"; openStand(s);
+});
+const welcome = document.getElementById("welcome");
+document.getElementById("btn-help").addEventListener("click", () => startBot());
+document.getElementById("start").addEventListener("click", () => welcome.close());
+
+
+/* ---------- Nova, robot guía ---------- */
+const bot = document.getElementById("bot"), botMsgs = document.getElementById("bot-msgs"), botReplies = document.getElementById("bot-replies");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function say(text){
+  const t = document.createElement("div"); t.className = "msg typing"; t.innerHTML = "<i></i><i></i><i></i>";
+  botMsgs.appendChild(t); await wait(650 + text.length*8);
+  t.className = "msg"; t.textContent = text;
+}
+async function startBot(){
+  pause(true); botMsgs.innerHTML = ""; botReplies.innerHTML = ""; bot.style.display = "flex";
+  document.querySelector(".pad").style.visibility = "hidden";
+  await wait(300);
+  await say("¡Hola! Soy Nova, su guía en esta feria de IA empresarial.");
+  await say("Hay 9 programas en 3 pabellones: 4, 20 y 40 horas. Cada stand muestra lo que la empresa se lleva.");
+  await say("Camine con las flechas o tocando el piso. ¿Por dónde empezamos?");
+  [["Llévame a los talleres de 4 h", () => goToStand(stands[0])],
+   ["Ver todos los stands", () => document.getElementById("btn-list").click()],
+   ["Exploro por mi cuenta", () => {}]
+  ].forEach(([label, fn], i) => {
+    const b = document.createElement("button"); b.textContent = label; b.style.animationDelay = (i*.08)+"s";
+    b.addEventListener("click", () => { closeBot(); fn(); });
+    botReplies.appendChild(b);
+  });
+  botReplies.querySelector("button").focus();
+}
+function closeBot(){
+  bot.style.display = "none"; document.querySelector(".pad").style.visibility = "";
+  pause(false);
+}
+const PAV_MSG = {
+  "4":"Pabellón de 4 horas: aquí se activa la IA con un entregable en una sola sesión.",
+  "20":"Pabellón de 20 horas: equipos que construyen capacidad con un reto real.",
+  "40":"Pabellón de 40 horas: estrategia, agentes y datos con un piloto en marcha."
+};
+const greeted = new Set(); let miniTimer;
+function miniSay(text){
+  const m = document.getElementById("bot-mini"); document.getElementById("bot-mini-text").textContent = text;
+  m.style.display = "flex"; clearTimeout(miniTimer); miniTimer = setTimeout(() => m.style.display = "none", 4500);
+}
+function checkPavilion(){
+  for (const lv of ["4","20","40"]){
+    if (!greeted.has(lv) && player.x > COLS[lv] && player.x < COLS[lv]+450 && player.y > 70 && player.y < 890){
+      greeted.add(lv); miniSay(PAV_MSG[lv]);
+    }
+  }
+}
+function drawRobot(){
+  const x = 780, y = 1110 + Math.sin(time*2.5)*5;
+  ctx.fillStyle = "rgba(10,15,60,.15)"; ctx.beginPath(); ctx.ellipse(x, 1150, 18, 6, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = C.cobalt; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y-34); ctx.lineTo(x, y-24); ctx.stroke();
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(x, y-36, 4, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = C.cobalt; rr(x-20, y-24, 40, 32, 12); ctx.fill();
+  ctx.fillStyle = C.sun; rr(x-14, y-17, 28, 15, 7); ctx.fill();
+  const blinkH = (time % 4) > 3.85 ? 1 : 5;
+  ctx.fillStyle = "#141A3D"; ctx.fillRect(x-8, y-12, 4, blinkH); ctx.fillRect(x+4, y-12, 4, blinkH);
+  ctx.fillStyle = C.cobalt; rr(x-12, y+10, 24, 16, 8); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.font = "700 13px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("Nova", x, y-46); ctx.textAlign = "left";
+}
+
+/* ---------- Inicio ---------- */
+readColors(); resize(); updatePassport();
+document.fonts.ready.then(() => {
+  requestAnimationFrame(frame);
+  startBot();
+});
+</script>
+</body>
+</html>
